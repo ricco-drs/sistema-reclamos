@@ -340,3 +340,5 @@ Indicar la herramienta, para qué se usó, qué se aceptó, qué corrigió o des
 - **Qué se aceptó:** Los nombres nuevos y la versión 2.0.1. El cliente regenerado coincidió con el contrato. Ver [acta](api/acta-ambiguedades.md).
 - **Qué se descartó o corrigió:** Christopher confirmó con Benjamín que el consumidor era el Equipo 4. También repitió la comparación contra la versión guardada en Git.
 - **Registra:** Christopher Albino
+
+## Semana 13 · 28 de noviembre

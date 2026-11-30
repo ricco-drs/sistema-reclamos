@@ -342,3 +342,22 @@ Indicar la herramienta, para qué se usó, qué se aceptó, qué corrigió o des
 - **Registra:** Christopher Albino
 
 ## Semana 13 · 28 de noviembre
+
+### Entrada del 29 de noviembre, Lab13: agrupación de los hallazgos de ESLint (#88)
+
+- **¿Se usó IA?** Sí
+- **Herramienta:** Claude Code
+- **Qué se le compartió:** La salida JSON de ESLint de las dos carpetas (8 hallazgos, todos en el panel), las dos configuraciones de ESLint y la lista de archivos del repositorio en el commit `a6bd9bf`.
+- **Qué propuso:** Agrupar los hallazgos en cinco grupos: G1, hooks con dependencias incompletas (5 avisos); G2, código sin usar; G3, un escape innecesario; G4, la configuración del panel sin globales de Node; y G5, que no sale de ESLint sino de comparar lo analizado con el repositorio: el portal en TypeScript y 9 scripts no se analizan, y la CI no corre lint. Ver [análisis estático](deuda/analisis/README.md).
+- **Qué se descartó y por qué:** G2, G3 y G4 quedan fuera del backlog porque se corrigen en minutos y no generan interés. Al backlog van G5 y G1.
+- **Registra:** Christopher Albino
+
+### Entrada del 29 de noviembre, Lab13: comprobación de las candidatas y backlog de deuda (#91)
+
+- **¿Se usó IA?** Sí
+- **Herramienta:** Claude Code
+- **Para qué se usó:** Comprobar las candidatas de Ricco, reproducir la medición inicial de Lenin y los hallazgos de ESLint de Chris, y contrastar las justificaciones con el código y el historial.
+- **Qué propuso:** Tres alternativas de interés, costo y riesgo para cada una de las siete deudas. También redactó el backlog, propuso desempatar por menor costo y recogió la propuesta de Chris de dejar fuera sus 3 errores menores. Ver [backlog](deuda.md).
+- **Qué se aceptó:** El equipo eligió A1, B1, C1, D1, E1, F1 y G1, aceptó el desempate por menor costo, confirmó pagar A en el Lab14 y eligió a Lenin para defenderla.
+- **Qué se descartó o corrigió:** En las justificaciones de A a E se corrigieron o matizaron datos: en A se retiró que nunca se había colado un subpaquete; en B la frecuencia quedó como supuesto; en C se quitó el argumento de inestabilidad; en D se precisó que 2 JSON participan en el ciclo, y en E, que el contrato va por la 2.0.2.
+- **Registra:** Roy Puris

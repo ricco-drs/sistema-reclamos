@@ -348,8 +348,8 @@ Indicar la herramienta, para qué se usó, qué se aceptó, qué corrigió o des
 - **¿Se usó IA?** Sí
 - **Herramienta:** Claude Code
 - **Qué se le compartió:** La salida JSON de ESLint de las dos carpetas (8 hallazgos, todos en el panel), las dos configuraciones de ESLint y la lista de archivos del repositorio en el commit `a6bd9bf`.
-- **Qué propuso:** Agrupar los hallazgos en cinco grupos: G1, hooks con dependencias incompletas (5 avisos); G2, código sin usar; G3, un escape innecesario; G4, la configuración del panel sin globales de Node; y G5, que no sale de ESLint sino de comparar lo analizado con el repositorio: el portal en TypeScript y 9 scripts no se analizan, y la CI no corre lint. Ver [análisis estático](deuda/analisis/README.md).
-- **Qué se descartó y por qué:** G2, G3 y G4 quedan fuera del backlog porque se corrigen en minutos y no generan interés. Al backlog van G5 y G1.
+- **Qué propuso:** Agrupar los hallazgos en cinco grupos: G1, hooks con dependencias incompletas (5 avisos); G2, código sin usar; G3, un escape innecesario; G4, la configuración del panel sin globales de Node; y G5, que no sale de ESLint sino de comparar lo analizado con el repositorio: 25 archivos no se revisan: los 15 del portal y 2 más en TypeScript, que ESLint no abre, y 8 .cjs y .mjs que abre pero con 0 reglas; y la CI no corre lint. Ver [análisis estático](deuda/analisis/README.md).
+- **Qué se descartó y por qué:** G2, G3 y G4 quedan fuera del backlog porque se corrigen en minutos y no generan interés. Al backlog van G5 y G1. Roy detectó que la IA había descrito como no analizados los 8 .cjs y .mjs, que en realidad aparecen en el JSON pero sin reglas activas (comprobado con eslint --print-config: 0 reglas, frente a 79 de backend/server.js). Se corrigió el README.
 - **Registra:** Christopher Albino
 
 ### Entrada del 29 de noviembre, Lab13: comprobación de las candidatas y backlog de deuda (#91)

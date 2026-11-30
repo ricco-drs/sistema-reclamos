@@ -361,3 +361,12 @@ Indicar la herramienta, para qué se usó, qué se aceptó, qué corrigió o des
 - **Qué se aceptó:** El equipo eligió A1, B1, C1, D1, E1, F1 y G1, aceptó el desempate por menor costo, confirmó pagar A en el Lab14 y eligió a Lenin para defenderla.
 - **Qué se descartó o corrigió:** En las justificaciones de A a E se corrigieron o matizaron datos: en A se retiró que nunca se había colado un subpaquete; en B la frecuencia quedó como supuesto; en C se quitó el argumento de inestabilidad; en D se precisó que 2 JSON participan en el ciclo, y en E, que el contrato va por la 2.0.2.
 - **Registra:** Roy Puris
+
+### Entrada del 29 de noviembre, Lab13: integración de la entrega (#92)
+
+- **¿Se usó IA?** Sí
+- **Herramienta:** Claude Code
+- **Para qué se usó:** Integrar las ramas de #88 a #91 y comprobar que la entrega tenga los archivos que pide el laboratorio.
+- **Qué se aceptó:** La integración y la verificación de archivos y enlaces.
+- **Qué se descartó o corrigió:** Se descartó su propuesta de estimaciones (A2, B1 y C2) porque el equipo acordó las suyas en el backlog.
+- **Registra:** Franz Nuñez

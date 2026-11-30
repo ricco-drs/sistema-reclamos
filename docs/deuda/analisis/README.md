@@ -24,19 +24,24 @@ Los JSON traen las rutas absolutas de la máquina donde se corrió (`D:\sistema-
 
 ## Resultado
 
-| Carpeta | Archivos analizados | Con hallazgos | Errores | Avisos | Código de salida |
-|---|---|---|---|---|---|
-| `sistema-reclamos` (backend, scripts y pruebas en JavaScript) | 71 | 0 | 0 | 0 | 0 |
-| `sistema-admin` (panel del Tercio) | 11 | 3 | 3 | 5 | 1 |
+| Carpeta | Archivos en el JSON | Revisados con reglas | Con hallazgos | Errores | Avisos | Código de salida |
+|---|---|---|---|---|---|---|
+| `sistema-reclamos` (backend, scripts y pruebas) | 71 | 63 `.js`; los otros 8 (`.cjs` y `.mjs`) con 0 reglas | 0 | 0 | 0 | 0 |
+| `sistema-admin` (panel del Tercio) | 11 | 11 (`.js` y `.jsx`) | 3 | 3 | 5 | 1 |
 
-## Lo que la configuración no analiza
+## Lo que la configuración no revisa
 
-Las dos configuraciones solo aplican a `**/*.{js,jsx}`. ESLint se salta en silencio todo lo demás, así que el 0 de `sistema-reclamos` no quiere decir que el portal esté limpio: **el portal no se analizó**.
+Las dos configuraciones solo aplican sus reglas a `**/*.{js,jsx}`. Con el resto pasan dos cosas distintas, y en las dos el resultado es que nada se revisa:
 
-| Carpeta | Archivos sin analizar | Cuáles |
+- **ESLint los abre, pero sin reglas.** ESLint 9 recorre por defecto los `.cjs` y `.mjs`, así que aparecen en el JSON. Pero ningún bloque de la configuración les aplica, y quedan con 0 reglas activas: `npx eslint --print-config scripts/generar-interfaces.mjs` da 0, y `backend/server.js` da 79. Que aparezcan sin hallazgos no quiere decir que estén limpios.
+- **ESLint ni los abre.** Los `.ts` y `.tsx` no aparecen en el JSON.
+
+Por eso el 0 de `sistema-reclamos` no quiere decir que el portal esté limpio: **el portal no se revisó**.
+
+| Carpeta | Aparecen en el JSON con 0 reglas | No aparecen en el JSON |
 |---|---|---|
-| `sistema-reclamos` | 24, sin contar los 52 generados de `src/api/generado/` | Los 15 del portal de estudiantes (`src/`, en `.ts` y `.tsx`: `App.tsx`, `ReclamosPanel.tsx`, `useReclamos.ts`, `ChatArea.tsx`, `useChat.ts`, `ProfilePage.tsx`, `useAuth.ts`, `reclamos.ts` y otros), y 9 scripts y pruebas en `.mjs`, `.cjs` o `.ts` (`generar-interfaces.mjs`, `validar-openapi.cjs`, `probar-cliente-generado.ts`, `probar-registro-con-bus.mjs`, `.dependency-cruiser.cjs` y otros). |
-| `sistema-admin` | 1 | `src/components/MallaCurricular.tsx` |
+| `sistema-reclamos` | 8: `.dependency-cruiser.cjs`, `pruebas/probar-registro-con-bus.mjs`, `pruebas/validar-openapi.cjs`, `scripts/extractCargaHoraria.mjs`, `scripts/format_plan.cjs`, `scripts/generar-interfaces.mjs`, `scripts/read_csv.cjs` y `scripts/uploadToSupabase.cjs` | 16, sin contar los 52 generados de `src/api/generado/`: los 15 del portal de estudiantes (`src/`, en `.ts` y `.tsx`: `App.tsx`, `ReclamosPanel.tsx`, `useReclamos.ts`, `ChatArea.tsx`, `useChat.ts`, `ProfilePage.tsx`, `useAuth.ts`, `reclamos.ts` y otros) y `pruebas/probar-cliente-generado.ts` |
+| `sistema-admin` | Ninguno | 1: `src/components/MallaCurricular.tsx` |
 
 Además, la integración continua (`.github/workflows/ci.yml`) corre solo en `sistema-reclamos/`, con `npm test` y `npm run arch:check`: no corre ESLint en ninguna de las dos carpetas, y no mira `sistema-admin/`. Por eso los errores del panel llegaron a `main` sin que nada fallara.
 
@@ -48,7 +53,7 @@ Además, la integración continua (`.github/workflows/ci.yml`) corre solo en `si
 | **G2. Código sin usar** | `no-unused-vars` | 1 error | `sistema-admin/src/App.jsx:967` | `marcarMatriculado` se define y nunca se llama. |
 | **G3. Escape innecesario** | `no-useless-escape` | 1 error | `sistema-admin/src/utils/pdfParser.js:318` | Una barra `\/` escapada sin necesidad dentro de una expresión regular. No cambia el comportamiento. |
 | **G4. La configuración del panel no conoce Node** | `no-undef` | 1 error | `sistema-admin/vite.config.js:52` | `process` no está definido. `vite.config.js` corre en Node, pero la configuración del panel le aplica los globales del navegador. `sistema-reclamos` ya lo resuelve con un bloque aparte para `*.config.js`; el panel no lo tiene. |
-| **G5. Código que el análisis no cubre** | — | 25 archivos | Ver la sección anterior | No es un aviso de ESLint: sale de comparar lo que se analizó con lo que hay en el repositorio. |
+| **G5. Código que el análisis no revisa** | — | 25 archivos: 8 abiertos con 0 reglas y 17 que ESLint no abre | Ver la sección anterior | No es un aviso de ESLint: sale de comparar lo que se revisó con lo que hay en el repositorio. |
 
 ## Para el backlog (#91)
 

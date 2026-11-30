@@ -6,9 +6,9 @@ Medí 171 archivos versionados de `sistema-admin` y `sistema-reclamos` en el com
 
 | Archivo | Cambios | Complejidad | Producto |
 | --- | ---: | ---: | ---: |
-| [`sistema-admin/src/App.jsx`](../../sistema-admin/src/App.jsx#L306) | 2 | 3143 | 6286 |
+| [`sistema-admin/src/App.jsx`](../../sistema-admin/src/App.jsx#L306) | 3 | 3143 | 9429 |
 | [`sistema-reclamos/src/features/admin/components/ReclamosPanel.tsx`](../../sistema-reclamos/src/features/admin/components/ReclamosPanel.tsx#L30) | 5 | 1157 | 5785 |
-| [`sistema-admin/src/App.css`](../../sistema-admin/src/App.css) | 2 | 1895 | 3790 |
+| [`sistema-admin/src/App.css`](../../sistema-admin/src/App.css) | 3 | 1895 | 5685 |
 | [`sistema-reclamos/src/features/admin/hooks/useReclamos.ts`](../../sistema-reclamos/src/features/admin/hooks/useReclamos.ts#L86) | 4 | 784 | 3136 |
 | [`sistema-reclamos/backend/tests/resiliencia.test.js`](../../sistema-reclamos/backend/tests/resiliencia.test.js) | 4 | 343 | 1372 |
 | [`sistema-reclamos/backend/modulos/reclamos/presentacion/rutas.js`](../../sistema-reclamos/backend/modulos/reclamos/presentacion/rutas.js) | 4 | 339 | 1356 |
@@ -21,7 +21,7 @@ Medí 171 archivos versionados de `sistema-admin` y `sistema-reclamos` en el com
 
 - **Alcance.** Archivos JS, JSX, TS, TSX, CJS, MJS, CSS, HTML, SQL y Java de ambos proyectos, incluidas las pruebas, los scripts y el cliente generado.
 - **Complejidad.** Usé las líneas de código de cada archivo como aproximación. [cloc 2.06](https://github.com/AlDanial/cloc/releases/tag/v2.06) descuenta los comentarios y las líneas vacías.
-- **Cambios.** Conté los commits que tocaron cada archivo desde el 1 de septiembre de 2026, hora de Lima. El conteo sigue los renombres que detecta Git y omite los commits de merge.
+- **Cambios.** Conté los commits desde el 1 de septiembre de 2026, hora de Lima, sin contar merges. Para los archivos importados de `sistema-admin` usé su historial desde la importación y sumé su commit inicial (`831de4b`).
 - **Producto.** Cambios multiplicados por complejidad. Se ordena de mayor a menor y los empates se ordenan por ruta ascendente.
 
 Para repetir la medición, usa un clon con el historial completo, Python 3.10 o superior y `cloc` 2.06.
@@ -31,4 +31,4 @@ python3 docs/deuda/medir-puntos-calientes.py 74deeacf1762fe5d28e104effb81e617445
 python3 docs/deuda/medir-puntos-calientes.py 74deeacf1762fe5d28e104effb81e617445d3c0c --todos > docs/deuda/medicion-completa.csv
 ```
 
-[CSV de 30 puntos calientes](puntos-calientes.csv) · [Medición completa de 171 archivos](medicion-completa.csv)
+[CSV de 30 puntos calientes](puntos-calientes.csv) · [Lista de 171 archivos por complejidad](medicion-completa.csv)

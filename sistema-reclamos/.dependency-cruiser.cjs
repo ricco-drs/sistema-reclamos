@@ -13,6 +13,13 @@
 //   por su index.js; y cada módulo declara en su package.json los paquetes que importa.
 module.exports = {
   forbidden: [
+    {
+      name: 'sin-resolver',
+      comment: 'El backend solo puede importar rutas que se resuelvan, incluidas las que el paquete publica en exports.',
+      severity: 'error',
+      from: {},
+      to: { couldNotResolve: true },
+    },
     // ── Capas, dentro de cada módulo ──
     {
       name: 'dominio-limpio',

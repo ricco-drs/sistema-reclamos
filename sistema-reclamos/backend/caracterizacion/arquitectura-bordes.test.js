@@ -4,6 +4,7 @@
 // del proyecto, ante imports que no habíamos probado. No juzgan si está bien. Si una de estas
 // pruebas cambia su valor esperado, cambió el comportamiento del control. Las pruebas base del
 // ítem A de docs/deuda.md están en arquitectura-base.test.js (#98).
+// Al final se comprueban por separado las rutas que deben rechazarse cuando se respeta exports.
 //
 // Cada caso es un archivo de un backend de prueba que armamos en una carpeta temporal dentro de
 // sistema-reclamos/, para que los paquetes se resuelvan desde su node_modules como en el proyecto.
@@ -36,10 +37,13 @@ const ARCHIVOS = {
   'backend/modulos/demo/dominio/require.js':
     "import { createRequire } from 'node:module';\nconst require = createRequire(import.meta.url);\nexport const express = require('express');\n",
   'backend/modulos/demo/dominio/reexporta.js': "export { Router } from 'express';\n",
+  'backend/modulos/demo/dominio/interno.js': "import 'firebase-admin/lib/app/index.js';\n",
+  'backend/modulos/demo/dominio/privado.js': 'export const privado = 1;\n',
   'backend/modulos/sinfb/package.json': manifiesto('@tefiis/sinfb', { express: '*' }, { multer: '*' }),
   'backend/modulos/sinfb/index.js': 'export const y = 1;\n',
   'backend/modulos/sinfb/presentacion/limite.js': "import rateLimit from 'express-rate-limit';\nexport { rateLimit };\n",
   'backend/modulos/sinfb/presentacion/subidas.js': "import multer from 'multer';\nexport { multer };\n",
+  'backend/modulos/sinfb/presentacion/otro-modulo.js': "import '@tefiis/demo/dominio/privado.js';\n",
 };
 
 let raiz;
@@ -114,5 +118,15 @@ describe('casos borde de dominio-sin-paquetes y paquetes-declarados', () => {
 describe('la entrada pública de un módulo, importada por su nombre de paquete', () => {
   it('server.js puede importar @tefiis/demo', () => {
     assert.deepEqual(reglas('backend/server.js'), []);
+  });
+});
+
+describe('rutas internas que el paquete no exporta', () => {
+  it('rechaza una ruta interna de un paquete de npm desde el dominio', () => {
+    assert.deepEqual(reglas('backend/modulos/demo/dominio/interno.js'), ['sin-resolver (error)']);
+  });
+
+  it('rechaza el acceso a una ruta privada de otro módulo', () => {
+    assert.deepEqual(reglas('backend/modulos/sinfb/presentacion/otro-modulo.js'), ['sin-resolver (error)']);
   });
 });

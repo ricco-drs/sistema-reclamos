@@ -35,6 +35,7 @@ Cada ítem conserva la letra con la que lo discutimos.
 - **Interés:** 0.5 h/mes. Suponemos un caso cada cuatro meses y 2 h para corregirlo.
 - **Costo:** 1 h. Ya probamos en una copia de la configuración que, con `enhancedResolveOptions` para leer `exports`, el import de `firebase-admin/app` falla por `dominio-sin-paquetes` y `paquetes-declarados`.
 - **Riesgo y motivo:** bajo. Para que cause un problema, alguien tiene que importar un subpaquete donde las reglas lo prohíben. En el backend actual solo encontramos `firebase-admin/app` y `firebase-admin/auth`, los dos en `backend/modulos/acceso/presentacion/rutas.js`, y ninguno en `dominio/`.
+- **Estado:** atendido el 09/12/2026 en el PR [Lab14 — corregir la detección de subpaquetes npm #102](https://github.com/ricco-drs/sistema-reclamos/pull/102).
 
 ### 2. E. El registro de reclamos no usa el cliente generado desde el contrato
 

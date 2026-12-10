@@ -370,3 +370,41 @@ Indicar la herramienta, para qué se usó, qué se aceptó, qué corrigió o des
 - **Qué se aceptó:** La integración y la verificación de archivos y enlaces.
 - **Qué se descartó o corrigió:** Se descartó su propuesta de estimaciones (A2, B1 y C2) porque el equipo acordó las suyas en el backlog.
 - **Registra:** Franz Nuñez
+
+## Semana 14 · 9 de diciembre
+
+### Entrada del 9 de diciembre, Lab14: pruebas de caracterización de las reglas de dependencias (#98)
+
+- **¿Se usó IA?** Sí
+- **Herramienta:** Claude Code
+- **Para qué se usó:** Escribir y ejecutar con Node 22 cuatro pruebas que fijan lo que hacía Dependency Cruiser antes de corregir la deuda A, y reproducir el hueco con `firebase-admin/app`.
+- **Qué se aceptó:** Las cuatro pruebas, con dos imports permitidos y dos rechazos vigentes, comprobadas en la CI.
+- **Qué se descartó o corrigió:** El hueco no se fijó como expectativa de las pruebas, porque su resultado tiene que cambiar al corregirlo. Se reprodujo aparte.
+- **Registra:** Roy Puris
+
+### Entrada del 9 de diciembre, Lab14: casos borde de las reglas de dependencias (#99)
+
+- **¿Se usó IA?** Sí
+- **Herramienta:** Claude Code
+- **Para qué se usó:** Proponer casos borde para los imports que revisan las reglas de la deuda A.
+- **Qué se aceptó:** Siete pruebas, con los valores esperados tomados de ejecutar cada caso con la configuración anterior y no de la IA.
+- **Qué se descartó o corrigió:** Se descartaron los casos que repetían otros, un tipo en JSDoc, que no pasa por estas reglas, y los que cambian con la corrección o la habrían condicionado. Al probarla se vio que dejaba de detectar rutas que el paquete no publica en `exports`. Los motivos de cada caso están en el issue #99.
+- **Registra:** Ricco Rashuaman
+
+### Entrada del 9 de diciembre, Lab14: corrección de la detección de subpaquetes (#97)
+
+- **¿Se usó IA?** Sí
+- **Herramienta:** Codex
+- **Para qué se usó:** Aplicar y verificar la configuración `enhancedResolveOptions` que ya se había probado en el Lab13, para que Dependency Cruiser lea `exports`.
+- **Qué se aceptó:** La configuración. Con el mismo caso de prueba, `firebase-admin/app` en el dominio pasaba antes y ahora falla, y `express` falla en los dos.
+- **Qué se descartó o corrigió:** Se descartó usar el código de salida del reporte JSON para demostrar el fallo, porque salía 0 aunque listaba las violaciones; se repitió con `arch:check`, que salió con 2. Por el hallazgo de los casos borde se agregaron la regla `sin-resolver` y dos pruebas. Ver [PR #102](https://github.com/ricco-drs/sistema-reclamos/pull/102).
+- **Registra:** Lenin Castro
+
+### Entrada del 9 de diciembre, Lab14: bitácora y revisión del PR (#101)
+
+- **¿Se usó IA?** Sí
+- **Herramienta:** Claude Code (Sonnet 5.5)
+- **Para qué se usó:** Redactar las entradas de la semana a partir de los issues #97 a #101 y revisar el [PR #102](https://github.com/ricco-drs/sistema-reclamos/pull/102).
+- **Qué se aceptó:** La comprobación del PR en el commit `305ad7e` con Node 22: pasan las 115 pruebas y `arch:check`. Con la configuración anterior, las 11 pruebas de caracterización también pasan y solo fallan las dos nuevas de `sin-resolver`.
+- **Qué se descartó o corrigió:** Se usaron las cifras del PR (113 pruebas antes de `sin-resolver` y 115 después) y no las 102 que se midieron antes de juntar las pruebas de #98 y #99.
+- **Registra:** Christopher Albino

@@ -1,0 +1,241 @@
+{
+  "total": 26,
+  "cumplen": 26,
+  "sinFuga": 26,
+  "casos": [
+    {
+      "n": 1,
+      "ruta": "GET /api/reclamos/mine/:id",
+      "actor": "sin token",
+      "esperado": "401",
+      "obtenido": 401,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 2,
+      "ruta": "GET /api/reclamos/mine/:id",
+      "actor": "vencido",
+      "esperado": "401",
+      "obtenido": 401,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 3,
+      "ruta": "GET /api/reclamos/mine/:id",
+      "actor": "falsificado",
+      "esperado": "401",
+      "obtenido": 401,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 4,
+      "ruta": "GET /api/reclamos/mine/:id",
+      "actor": "dueño",
+      "esperado": "200",
+      "obtenido": 200,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 5,
+      "ruta": "GET /api/reclamos/mine/:id",
+      "actor": "ajeno",
+      "esperado": "404",
+      "obtenido": 404,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 6,
+      "ruta": "POST /api/reclamos",
+      "actor": "sin token",
+      "esperado": "401",
+      "obtenido": 401,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 7,
+      "ruta": "POST /api/reclamos",
+      "actor": "vencido",
+      "esperado": "401",
+      "obtenido": 401,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 8,
+      "ruta": "POST /api/reclamos",
+      "actor": "falsificado",
+      "esperado": "401",
+      "obtenido": 401,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 9,
+      "ruta": "POST /api/reclamos",
+      "actor": "dueño (evidencia propia)",
+      "esperado": "201",
+      "obtenido": 201,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 10,
+      "ruta": "POST /api/reclamos",
+      "actor": "ajeno (evidencia de otro)",
+      "esperado": "403",
+      "obtenido": 403,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 11,
+      "ruta": "PATCH /api/admin/reclamos/:id",
+      "actor": "sin token",
+      "esperado": "401",
+      "obtenido": 401,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 12,
+      "ruta": "PATCH /api/admin/reclamos/:id",
+      "actor": "vencido",
+      "esperado": "401",
+      "obtenido": 401,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 13,
+      "ruta": "PATCH /api/admin/reclamos/:id",
+      "actor": "falsificado",
+      "esperado": "401",
+      "obtenido": 401,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 14,
+      "ruta": "PATCH /api/admin/reclamos/:id",
+      "actor": "solo lectura",
+      "esperado": "403",
+      "obtenido": 403,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 15,
+      "ruta": "PATCH /api/admin/reclamos/:id",
+      "actor": "escritura",
+      "esperado": "ni 401 ni 403",
+      "obtenido": 200,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 16,
+      "ruta": "PUT /api/admin/reclamos/:id/cursos-resueltos",
+      "actor": "sin token",
+      "esperado": "401",
+      "obtenido": 401,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 17,
+      "ruta": "PUT /api/admin/reclamos/:id/cursos-resueltos",
+      "actor": "vencido",
+      "esperado": "401",
+      "obtenido": 401,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 18,
+      "ruta": "PUT /api/admin/reclamos/:id/cursos-resueltos",
+      "actor": "falsificado",
+      "esperado": "401",
+      "obtenido": 401,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 19,
+      "ruta": "PUT /api/admin/reclamos/:id/cursos-resueltos",
+      "actor": "solo lectura",
+      "esperado": "403",
+      "obtenido": 403,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 20,
+      "ruta": "PUT /api/admin/reclamos/:id/cursos-resueltos",
+      "actor": "escritura",
+      "esperado": "ni 401 ni 403",
+      "obtenido": 200,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 21,
+      "ruta": "POST /api/admin/reclamos/:id/responder",
+      "actor": "sin token",
+      "esperado": "401",
+      "obtenido": 401,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 22,
+      "ruta": "POST /api/admin/reclamos/:id/responder",
+      "actor": "vencido",
+      "esperado": "401",
+      "obtenido": 401,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 23,
+      "ruta": "POST /api/admin/reclamos/:id/responder",
+      "actor": "falsificado",
+      "esperado": "401",
+      "obtenido": 401,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 24,
+      "ruta": "POST /api/admin/reclamos/:id/responder",
+      "actor": "solo lectura",
+      "esperado": "403",
+      "obtenido": 403,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 25,
+      "ruta": "POST /api/admin/reclamos/:id/responder",
+      "actor": "escritura",
+      "esperado": "ni 401 ni 403",
+      "obtenido": 500,
+      "cumple": true,
+      "sinFuga": true
+    },
+    {
+      "n": 26,
+      "ruta": "POST /api/reclamos",
+      "actor": "cuerpo con otro correo",
+      "esperado": "201 y reclamo a nombre de ajeno-e3@prueba.test",
+      "obtenido": "201, a nombre de ajeno-e3@prueba.test",
+      "cumple": true,
+      "sinFuga": true
+    }
+  ]
+}

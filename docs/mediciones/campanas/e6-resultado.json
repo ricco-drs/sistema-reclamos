@@ -1,0 +1,56 @@
+{
+  "ids": [
+    "REC-2026-0697",
+    "REC-2026-0698",
+    "REC-2026-0699",
+    "REC-2026-0700",
+    "REC-2026-0701",
+    "REC-2026-0702",
+    "REC-2026-0703",
+    "REC-2026-0704",
+    "REC-2026-0705",
+    "REC-2026-0706",
+    "REC-2026-0707",
+    "REC-2026-0708",
+    "REC-2026-0709",
+    "REC-2026-0710",
+    "REC-2026-0711",
+    "REC-2026-0712",
+    "REC-2026-0713",
+    "REC-2026-0714",
+    "REC-2026-0715",
+    "REC-2026-0716",
+    "REC-2026-0717",
+    "REC-2026-0718",
+    "REC-2026-0719",
+    "REC-2026-0720",
+    "REC-2026-0721",
+    "REC-2026-0722",
+    "REC-2026-0723",
+    "REC-2026-0724",
+    "REC-2026-0725",
+    "REC-2026-0726"
+  ],
+  "respuestasHttp": {
+    "estado": {
+      "200": 30
+    },
+    "cursos": {
+      "200": 30
+    },
+    "respuesta": {
+      "200": 30
+    }
+  },
+  "filasDeActividad": [
+    "cursos_resueltos|escritura@prueba.test|30|30",
+    "reclamo_actualizado|escritura@prueba.test|30|30",
+    "reclamo_respondido|escritura@prueba.test|30|30"
+  ],
+  "actividadAntes": "790",
+  "cursosConHistorial": "30",
+  "autoresEnHistorial": [
+    "escritura@prueba.test"
+  ],
+  "reclamosConCambioDeEstadoRegistrado": 30
+}

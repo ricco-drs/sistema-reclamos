@@ -43,6 +43,7 @@
 | 1.6 | 09/12/2026 | Castro Aguirre, Lenin Giomar | Integración del Lab14 y consolidación del informe P4 con el código revisado en ea7f374 (PR #102). |
 | 1.7 | 11/12/2026 | Castro Aguirre, Lenin Giomar | Registro de los ADR-0006 a 0009 y actualización de la trazabilidad de P4. |
 | 2.0 | 11/12/2026 | Equipo TEFIIS | Versión que se entrega en P4: secciones 8 a 13, conclusiones y anexos completados según la plantilla final, con fragmentos y enlaces del commit revisado b4774f8. |
+| 2.1 | 11/12/2026 | Equipo TEFIIS | Campañas de verificación de E1, E3, E4, E5 y E6 y su resultado (sección 2.4, sección 8 y conclusiones). |
 
 ## Contenido
 
@@ -128,7 +129,7 @@ Tabla 1.2. Datos de la entrega
 
 ## 2. Escenarios de calidad
 
-Partimos de los escenarios del módulo M3 y los contrastamos con el código y con la revisión del Equipo 3. Cada escenario indica quién provoca la situación, sobre qué parte del sistema, en qué condiciones y cómo se mide. El resultado de E2 se presenta en la sección 12; el experimento de fallas del correo de E5, en la sección 11.
+Partimos de los escenarios del módulo M3 y los contrastamos con el código y con la revisión del Equipo 3. Cada escenario indica quién provoca la situación, sobre qué parte del sistema, en qué condiciones y cómo se mide. El resultado de E2 se presenta en la sección 12; el experimento de fallas del correo de E5, en la sección 11. Las campañas de verificación de E1, E3, E4, E5 y E6 se resumen en la sección 2.4.
 
 Tabla 2.1. Escenario de disponibilidad: cierre del plazo de reclamos (E1)
 
@@ -139,7 +140,7 @@ Tabla 2.1. Escenario de disponibilidad: cierre del plazo de reclamos (E1)
 | Artefacto | Ruta POST /api/reclamos de la API, función siguiente_id_reclamo() y tabla reclamos en PostgreSQL. |
 | Entorno | Docker Compose con PostgreSQL y PostgREST, una sola instancia de la API, ventana de reclamos abierta, sin Firebase ni proveedores reales de correo. Nunca producción. |
 | Respuesta | Cada reclamo recibe un número único REC-2026-NNNN y queda guardado. Un reenvío idéntico del mismo estudiante dentro de 10 minutos devuelve el número ya asignado en lugar de crear otro reclamo. Si no se logra asignar un número tras 10 intentos, la API responde 503 con un mensaje que invita a reintentar. |
-| Medida | Meta: 0 reclamos confirmados que falten en SQL, 0 números repetidos, 0 reenvíos simultáneos duplicados y menos de 1 % de 5xx. Instrumento: k6 y SQL sobre Compose; tokens sintéticos mediante pruebas/generar-tokens.js. Christopher preparó los tokens (PR #32) y Lenin el entorno (PR #29). La corrida completa de E1 sigue pendiente. |
+| Medida | Meta: 0 reclamos confirmados que falten en SQL, 0 números repetidos, 0 reenvíos simultáneos duplicados y menos de 1 % de 5xx. Instrumento: k6 y SQL sobre Compose; tokens sintéticos mediante pruebas/generar-tokens.js. Christopher preparó los tokens (PR #32) y Lenin el entorno (PR #29). Resultado (11/12/2026): 660 peticiones, 0 perdidos, 0 números repetidos y 0 respuestas 5xx; los 60 reenvíos simultáneos crearon 60 duplicados, así que la meta de duplicados no se cumple (sección 2.4). |
 
 Tabla 2.2. Escenario de rendimiento: bandeja del panel del Tercio (E2)
 
@@ -161,7 +162,7 @@ Tabla 2.3. Escenario de seguridad: acceso a reclamos ajenos (E3)
 | Artefacto | Middlewares requireStudentAuth y requireAdminAuth, y las consultas filtradas por el correo de la sesión, en backend/modulos/acceso/presentacion/rutas.js. |
 | Entorno | Operación normal, con la suite corriendo sin credenciales reales. |
 | Respuesta | Se rechaza la operación sin revelar datos: 401 sin token, vencido o falsificado; 404 para el reclamo ajeno, sin distinguir entre «no existe» y «no es tuyo»; 403 para la evidencia ajena y para cualquier escritura desde una cuenta de solo lectura. El correo que decide de quién son los datos sale siempre del token, nunca del cuerpo de la petición. |
-| Medida | Meta: 26 combinaciones con el código esperado y ningún campo ajeno en respuestas rechazadas. Instrumento: node:test con token de estudiante y verificador de Firebase inyectado para el panel. Los tokens ya están disponibles (PR #32). Hay evidencia parcial de validación en Lab10; la matriz completa queda por verificar. |
+| Medida | Meta: 26 combinaciones con el código esperado y ningún campo ajeno en respuestas rechazadas. Instrumento: node:test con token de estudiante y verificador de Firebase inyectado para el panel. Los tokens ya están disponibles (PR #32). Resultado (11/12/2026): 26 de 26 combinaciones con el código esperado y ningún dato ajeno en las respuestas rechazadas (sección 2.4). |
 
 Tabla 2.4. Escenario de modificabilidad: cambiar una regla de cursos resueltos (E4)
 
@@ -172,7 +173,7 @@ Tabla 2.4. Escenario de modificabilidad: cambiar una regla de cursos resueltos (
 | Artefacto | Dominio de la rodaja: backend/modulos/reclamos/dominio/cursosResueltos.js y sus pruebas. |
 | Entorno | Tiempo de desarrollo, con el sistema en producción. |
 | Respuesta | El cambio se hace en el dominio y se prueba sin Supabase, sin Firebase y sin credenciales. No cambian el adaptador, el handler, el contrato HTTP ni el panel. |
-| Medida | Meta del simulacro: aumentar el historial de 50 a 100 sin modificar código fuera del dominio y pruebas de reclamos. Instrumento: comparar git diff --stat y correr la suite sin servicios externos. La entidad y el puerto ya permiten probar el dominio en aislamiento (sección 6); falta registrar el simulacro completo. |
+| Medida | Meta del simulacro: aumentar el historial de 50 a 100 sin modificar código fuera del dominio y pruebas de reclamos. Instrumento: comparar git diff --stat y correr la suite sin servicios externos. La entidad y el puerto ya permiten probar el dominio en aislamiento (sección 6); Resultado (11/12/2026): el simulacro modificó 2 archivos, ambos dentro de dominio y pruebas de reclamos; 115 pruebas y arch:check en verde sin servicios externos (sección 2.4). |
 
 Tabla 2.5. Escenario de confiabilidad: falla del proveedor de correo (E5)
 
@@ -183,7 +184,7 @@ Tabla 2.5. Escenario de confiabilidad: falla del proveedor de correo (E5)
 | Artefacto | Función sendEmail de la API, con la cadena de proveedores Brevo, Resend y Mailjet. |
 | Entorno | Docker Compose con un servidor falso que imita las tres APIs de correo y se puede poner en modo correcto, 401, 429 o lento. No se llama a ningún proveedor real, así que no se gasta cuota ni se toca producción. |
 | Respuesta | El correo sale por el siguiente proveedor disponible sin que nadie intervenga. Si fallan los tres, la API responde con error y el panel lo muestra. La respuesta al estudiante solo queda en el historial (respuestas_reclamo) si el correo salió. |
-| Medida | Meta: conservar las notificaciones ante fallas de Brevo. Instrumento: proveedores simulados, conteo de envíos y medición del tiempo. Franz implementó el experimento (PR #73 y #74). Se ensayaron lotes de 100 en proceso y lotes menores en Compose; sus resultados y diferencias se indican en la sección 11. |
+| Medida | Meta: conservar las notificaciones ante fallas de Brevo. Instrumento: proveedores simulados, conteo de envíos y medición del tiempo. Franz implementó el experimento (PR #73 y #74). Se ensayaron lotes de 100 en proceso y lotes menores en Compose; sus resultados y diferencias se indican en la sección 11. Además, con 100 envíos por modo de falla de Brevo (401, 429 y lento), los 100 fueron aceptados por Resend, ninguno llegó a Mailjet y la respuesta no quedó en el historial sin correo (sección 2.4). |
 
 Tabla 2.6. Escenario de auditabilidad: quién decidió y cuándo (E6)
 
@@ -194,7 +195,7 @@ Tabla 2.6. Escenario de auditabilidad: quién decidió y cuándo (E6)
 | Artefacto | Historial dentro de la columna reclamos.cursos_resueltos, tabla activity_log y tabla respuestas_reclamo. |
 | Entorno | Docker Compose con PostgreSQL, nunca producción. |
 | Respuesta | Cada decisión sobre cursos, cada cambio de estado y cada respuesta enviada queda registrada con su autor, tomado del token verificado y no del cuerpo de la petición, y con su fecha y detalle. Un reclamo en estado MATRICULADO ya no puede cambiar de estado (409). |
-| Medida | Meta: autor y fecha comprobables en 90 decisiones de prueba, incluida la correspondencia con el token. Instrumento: HTTP y consulta SQL de activity_log con falla inyectada. La rodaja toma la identidad de la sesión; no hay evidencia de una corrida completa de 90 decisiones. |
+| Medida | Meta: autor y fecha comprobables en 90 decisiones de prueba, incluida la correspondencia con el token. Instrumento: HTTP y consulta SQL de activity_log con falla inyectada. La rodaja toma la identidad de la sesión; Resultado (11/12/2026): 90 de 90 decisiones con el autor del token y su fecha; la falla inyectada en activity_log no se corrió (sección 2.4). |
 
 ### 2.1 Priorización
 
@@ -246,6 +247,24 @@ Tabla 2.9. Escenarios antes y después de la crítica cruzada
 | E4 | «Ya se cumple» con 12 pruebas en 0,07 s; herramienta de la regla sin nombrar; medida sobre un cambio que no existía. | Simulacro de 50 a 100 entradas, dependency-cruiser nombrado y estado «por medir». |
 | E5 | «Buzón de prueba» sin herramienta; clave inválida que no equivale a caída ni a cuota; sin script de envío. | Servidor falso de las tres APIs con modos 401, 429 y lento; conteo de llamadas por proveedor; script de 100 envíos. |
 | E6 | «100 % de decisiones» sin denominador; consulta que no detecta filas faltantes; «ya se cumple» pese al riesgo conocido. | 90 decisiones ejecutadas por la prueba como denominador, cruce con activity_log, caso con la falla inyectada y «ya se cumple» retirado. |
+
+### 2.4 Verificación de los escenarios
+
+Las campañas se corrieron el 11/12/2026 en Docker Compose de laboratorio, nunca contra producción, y su resumen está en [docs/mediciones/campanas.md](https://github.com/ricco-drs/sistema-reclamos/blob/main/docs/mediciones/campanas.md). Las ejecutan sistema-reclamos/pruebas/campanas.mjs y campana-e5.mjs; E2 y el experimento de lentitud del correo siguen en las secciones 12 y 11.
+
+Tabla 2.9. Resultado de las campañas de verificación
+
+| Escenario | Meta | Resultado | ¿Se cumple? |
+| --- | --- | --- | --- |
+| E1 | 0 perdidos, 0 números repetidos, 0 duplicados por reenvío y menos de 1 % de 5xx | 660 peticiones, todas con 201; 0 perdidos, 0 repetidos y 0 5xx. Los 60 reenvíos simultáneos crearon 60 duplicados. | No: falla la meta de duplicados |
+| E3 | 26 casos con el código esperado y ningún campo ajeno | 26 de 26 casos; ningún dato ajeno en las respuestas rechazadas | Sí |
+| E4 | 0 archivos fuera de dominio y pruebas | 2 archivos modificados, ambos dentro de dominio y pruebas; 115 pruebas y arch:check en verde | Sí |
+| E5 | 100 envíos aceptados por otro proveedor y 0 respuestas en el historial sin correo | Con Brevo en 401, 429 y lento, 100 de 100 aceptados por Resend y 0 llamadas a Mailjet; con los tres proveedores caídos no queda respuesta en el historial | Sí |
+| E6 | 90 decisiones con autor y fecha | 90 de 90 con el autor del token, aunque el cuerpo traía otro, y con fecha | Sí |
+
+E1 aguanta la ráfaga, pero la protección del reenvío lee primero y escribe después: dos envíos idénticos al mismo tiempo crean dos reclamos. Es el riesgo que el escenario ya anticipaba y queda como la siguiente corrección. En E4, el límite de 50 decisiones figura también en la descripción del contrato (docs/api/openapi.yaml y el cliente generado), que habría que actualizar junto con el dominio.
+
+Alcance de las corridas: E1 se envió como una ráfaga de 200 estudiantes, repetida tres veces, y no como 5 minutos de carga sostenida con k6; E5 usó proveedores simulados; E6 no incluyó la falla inyectada en activity_log, por lo que el riesgo de perder un registro de actividad sigue sin comprobarse; en E3 el token vencido de admin es un token con firma inválida.
 
 ## 3. Modelo C4
 
@@ -846,8 +865,8 @@ Tabla 8.1. Pendientes de la Entrega 1
 | Medición de E2 antes y después (Lab12) | Cumplido | [d06db90](https://github.com/ricco-drs/sistema-reclamos/commit/d06db90) (hipótesis, PR #80) y [4c7c4fb](https://github.com/ricco-drs/sistema-reclamos/commit/4c7c4fb) (PR #84); sección 12. |
 | Backlog de deuda y refactorización (Lab13 y Lab14) | Cumplido | [15b698f](https://github.com/ricco-drs/sistema-reclamos/commit/15b698f) (PR #95) y [ea7f374](https://github.com/ricco-drs/sistema-reclamos/commit/ea7f374) (PR #102); sección 13. |
 | Registro como ADR de las decisiones de P4 (módulos, eventos, correo y bandeja) | Cumplido | [b4774f8](https://github.com/ricco-drs/sistema-reclamos/commit/b4774f8) (PR #103); ADR-0006 a ADR-0009 en la sección 4. |
-| Campañas completas de verificación de E1, E3, E4 y E6 | Parcial | Hay instrumentos y pruebas parciales (tokens, siembra y Compose: PR #32, #39 y #65), pero no las corridas completas descritas. Secciones 2 y 6. |
-| Entrega durable de eventos y escrituras concurrentes | No cumplido | El bus es local al proceso y la protección del reenvío no cubre dos envíos simultáneos. ADR-0002 y secciones 2.1 y 10.3. |
+| Campañas completas de verificación de E1, E3, E4 y E6 | Cumplido, con un hallazgo | Corridas del 11/12/2026 en Compose: E3, E4 y E6 cumplen su meta y E1 no cumple la de duplicados por reenvío simultáneo. Instrumentos: PR #32, #39 y #65. Sección 2.4 y docs/mediciones/campanas.md. |
+| Entrega durable de eventos y escrituras concurrentes | No cumplido | El bus es local al proceso y la protección del reenvío no cubre dos envíos simultáneos (60 de 60 duplicados en la campaña de E1). ADR-0002 y secciones 2.1 y 10.3. |
 | Operaciones que requieren anulación en lugar de borrado y observaciones abiertas del recorrido cognitivo | No cumplido | Quedó registrado en la sección 8 de docs/arquitectura.md ([issue #56](https://github.com/ricco-drs/sistema-reclamos/issues/56)). |
 
 Tabla 8.2. Observaciones de P2 atendidas
@@ -1604,7 +1623,7 @@ La partición por módulos permitió ubicar el trabajo de registro y cursos resu
 
 La medición cambió la decisión sobre la bandeja. El dato que importaba era recuperar todos los reclamos: una respuesta rápida podía omitir 500. El segundo cambio que sostendríamos es aislar los avisos del registro. El timeout y el circuito redujeron la cola de correo en el entorno de prueba y el 502 de M2 no impidió registrar los reclamos.
 
-Si empezáramos otra vez, prepararíamos antes los datos de prueba y el registro de evidencias de E1, E3, E4 y E6. También separaríamos desde el inicio las pruebas de caracterización de las de regresión. Así se habría detectado antes el efecto de respetar exports sobre las rutas internas.
+Si empezáramos otra vez, correríamos antes las campañas de E1, E3, E4 y E6: las hicimos al final y la de E1 reveló un duplicado en reenvíos simultáneos que pudimos haber corregido antes. También separaríamos desde el inicio las pruebas de caracterización de las de regresión. Así se habría detectado antes el efecto de respetar exports sobre las rutas internas.
 
 La decisión que cambiaríamos hoy es dejar el bus de eventos solo en memoria. Aislar los avisos mejoró el registro, pero si la API se reinicia entre el guardado y el envío, el correo y el expediente de M2 se pierden. Con lo que sabemos ahora, guardaríamos el evento junto al reclamo, en la misma transacción, y lo publicaríamos desde ahí.
 
@@ -1763,3 +1782,5 @@ Las salidas completas no caben en el cuerpo del informe. Están versionadas en e
 [Revisión docente de la Entrega 1](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/revision/entrega-1-observaciones.md)
 
 [Bitácora completa](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/bitacora-ia.md)
+
+[Campañas de verificación de E1, E3, E4, E5 y E6](https://github.com/ricco-drs/sistema-reclamos/blob/main/docs/mediciones/campanas.md)

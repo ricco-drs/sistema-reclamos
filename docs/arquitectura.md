@@ -252,7 +252,7 @@ Tabla 2.9. Escenarios antes y después de la crítica cruzada
 
 Las campañas se corrieron el 11/12/2026 en Docker Compose de laboratorio, nunca contra producción, y su resumen está en [docs/mediciones/campanas.md](https://github.com/ricco-drs/sistema-reclamos/blob/main/docs/mediciones/campanas.md). Las ejecutan sistema-reclamos/pruebas/campanas.mjs y campana-e5.mjs; E2 y el experimento de lentitud del correo siguen en las secciones 12 y 11.
 
-Tabla 2.9. Resultado de las campañas de verificación
+Tabla 2.10. Resultado de las campañas de verificación
 
 | Escenario | Meta | Resultado | ¿Se cumple? |
 | --- | --- | --- | --- |

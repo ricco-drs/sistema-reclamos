@@ -40,8 +40,9 @@
 | 1.3 | 24/11/2026 | Nuñez Villazana, Franz Pool | C4 contrastado con los módulos y experimento de resiliencia en Compose (PR #70, #73 y #74). |
 | 1.4 | 25–26/11/2026 | Equipo TEFIIS | Hipótesis E2, dos mediciones y decisión sobre paginar la bandeja (PR #80, #84 y #87). |
 | 1.5 | 02/12/2026 | Equipo TEFIIS | Inventario de deuda técnica, medición de acoplamiento, puntos calientes y backlog priorizado (PR #95). |
-| 2.0 | 09/12/2026 | Castro Aguirre, Lenin Giomar | Integración del Lab14 y consolidación del informe P4 con el código revisado en ea7f374 (PR #102). |
-| 2.1 | 11/12/2026 | Castro Aguirre, Lenin Giomar | Registro de los ADR-0006 a 0009 y actualización de la trazabilidad de P4. |
+| 1.6 | 09/12/2026 | Castro Aguirre, Lenin Giomar | Integración del Lab14 y consolidación del informe P4 con el código revisado en ea7f374 (PR #102). |
+| 1.7 | 11/12/2026 | Castro Aguirre, Lenin Giomar | Registro de los ADR-0006 a 0009 y actualización de la trazabilidad de P4. |
+| 2.0 | 11/12/2026 | Equipo TEFIIS | Versión que se entrega en P4: secciones 8 a 13, conclusiones y anexos completados según la plantilla final, con fragmentos y enlaces del commit revisado b4774f8. |
 
 ## Contenido
 
@@ -59,7 +60,7 @@
 
 - [7. Bitácora de uso de IA](#7-bitácora-de-uso-de-ia)
 
-- [8. Cierre de observaciones y alcance de P4](#8-cierre-de-observaciones-y-alcance-de-p4)
+- [8. Lo que falta para P4](#8-lo-que-falta-para-p4)
 
 - [9. Módulos y límites](#9-módulos-y-límites)
 
@@ -75,9 +76,11 @@
 
 - [Bibliografía](#bibliografía)
 
-- [Anexo A. Rúbrica P4 y evidencia](#anexo-a-rúbrica-p4-y-evidencia)
+- [Anexo A. Rúbrica de P4](#anexo-a-rúbrica-de-p4)
 
-- [Anexo B. Archivos de evidencia](#anexo-b-archivos-de-evidencia)
+- [Anexo B. Acta de ambigüedades](#anexo-b-acta-de-ambigüedades)
+
+- [Anexo C. Salidas largas](#anexo-c-salidas-largas)
 
 ## 1. Resumen
 
@@ -789,15 +792,17 @@ Tabla 6.1. Evidencia de la rodaja
 | Comando | npm --prefix sistema-reclamos test; npm --prefix sistema-reclamos run arch:check |
 | Alcance | La prueba del puerto simula PostgREST. El registro real en Compose usa la evidencia de la sección 11. |
 
-Tabla 6.2. Commits en main después de c42fa5d (git shortlog y .mailmap)
+Tabla 6.2. Commits por integrante en todo el proyecto (git shortlog con .mailmap, hasta b4774f8)
 
-| Integrante | Commits | Aporte principal |
-| --- | --- | --- |
-| Castro Aguirre, Lenin Giomar | 8 | Partición, Compose, reproducibilidad y cierre del Lab14. |
-| Albino Soto, Christopher Henrry | 7 | OpenAPI, análisis estático y bitácora del Lab14. |
-| Nuñez Villazana, Franz Pool | 11 | C4, resiliencia, evidencia E2 y cierre del backlog. |
-| Puris Ricaldi, Roy Farid | 10 | Dominio, contrato, hipótesis E2, deuda y caracterización. |
-| Rashuaman Sapallanay, Ricco Didier | 5 | Módulos, acoplamiento, paginación y casos borde. |
+| Integrante | Todo el proyecto | Después de c42fa5d (P2) | Aporte principal |
+| --- | --- | --- | --- |
+| Castro Aguirre, Lenin Giomar | 18 | 9 | Partición, Compose, reproducibilidad y cierre del Lab14. |
+| Albino Soto, Christopher Henrry | 19 | 7 | OpenAPI, análisis estático y bitácora del Lab14. |
+| Nuñez Villazana, Franz Pool | 27 | 11 | C4, resiliencia, evidencia E2 y cierre del backlog. |
+| Puris Ricaldi, Roy Farid | 27 | 10 | Dominio, contrato, hipótesis E2, deuda y caracterización. |
+| Rashuaman Sapallanay, Ricco Didier | 20 | 5 | Base del sistema, módulos, acoplamiento, paginación y casos borde. |
+
+Se cuentan los 113 commits alcanzables desde b4774f8, incluidos los de merge, por autor. Los pull requests integrados con squash cuentan un solo commit para quien los integró, aunque lleven coautores. Hay además dos commits del profesor con sus observaciones (semana 3 y Entrega 1).
 
 ## 7. Bitácora de uso de IA
 
@@ -816,6 +821,8 @@ Tabla 7.1. Bitácora de uso de IA
 | 7 | Claude Code | Primer borrador del informe de la Entrega 1 a partir del contenido del repositorio. | La reescritura de los escenarios de calidad sobre el comportamiento real del código (E1 a E6), la elección del ADR-0003 (la secuencia de PostgreSQL que numera los reclamos) y la estructura del informe. | Las consecuencias de los tres ADR, porque el curso exige que las escriba el equipo. El ADR-0003 ya fue reescrito por quien lo firma. |
 | 7 · 18–19 oct | Claude Code | Revisar el estado del repositorio, ayuda con git y GitHub (renombrar los ADR, commits, pull request, quitar la línea de coautoría) y una guía de preguntas para redactar las consecuencias del ADR-0003. | La ayuda con git y GitHub y el método de preguntas para redactar las consecuencias. | El borrador de consecuencias de la IA: lo reescribí con mis palabras y quité dos viñetas que no pude defender (el viaje extra a la base y el respaldo del método anterior). |
 | 7 · 19 oct | Claude Code | Con la crítica escrita por el Equipo 3 sobre E1 a E6, un borrador de las correcciones de [escenarios.md](escenarios.md), apoyado en lo que dice el código. | Pasar cada observación a una corrección concreta (instrumento, script y quién lo corre), la matriz de casos de E3, el denominador de E6 y las tablas de antes y después. | La matriz de E3 ponía POST /api/reclamos/evidencias como la ruta que rechaza la evidencia ajena, pero esa ruta solo sube el archivo a la carpeta del propio estudiante; el rechazo está en POST /api/reclamos. Se encontró al contrastar el borrador con el código y se corrigió en la revisión del PR #5. |
+| 8 | Sin registro | docs/bitacora-ia.md no tiene entrada para esta semana y main no tiene commits entre el 21/10 y el 12/11. | No aplica. | No aplica. |
+| 9 | Sin registro | docs/bitacora-ia.md no tiene entrada para esta semana y main no tiene commits entre el 21/10 y el 12/11. | No aplica. | No aplica. |
 | 10 | Claude Code / Codex | OpenAPI, eventos y separación por módulos. | Revisión del contrato, flujo y pruebas. | Cambios que contradecían el contrato se ajustaron contra el código. |
 | 11 | Claude Code / Codex | Arranque Compose y ensayo de resiliencia del correo. | Simuladores y timeout. | Las conclusiones se limitaron a las corridas ejecutadas. |
 | 12 | Claude Code / Codex / Antigravity | Instrumentación, medición E2 y contraste de la hipótesis. Con Antigravity: comparar el C4 con los módulos (#53), añadir el circuit breaker del correo (#33) y cerrar el informe E2 (#79). | Paginación conservada por completitud; p95 bajo el umbral. Los siete módulos del C4 y el circuit breaker, comprobados con pruebas. | Se descartó atribuir el límite a CPU o al tiempo de ordenar, agregar un índice, una flecha del C4 que indicaba una dependencia prohibida y contar direcciones inválidas como fallos del proveedor. |
@@ -823,29 +830,45 @@ Tabla 7.1. Bitácora de uso de IA
 | 14 | Claude Code / Codex | Caracterización, corrección de exports y revisión de la regresión. | Resolución de subpaquetes y regla sin-resolver; 115 pruebas. | El código de salida del reportero JSON no reflejaba el fallo; se verificó con el reportero normal. |
 | 15 | Codex / Claude Code | Consolidar el informe P4 con el Word anterior y las fuentes versionadas. Con Claude Code: contrastarlo con el repositorio y redibujar las figuras 3.2 y 3.3 con Archify. Con Codex: trasladar al formato Nygard las decisiones ya documentadas en los laboratorios. | Estructura de P2 y evidencia del commit revisado. Corrección de rutas, enlaces, bitácora y figuras. | Se excluyeron resultados sin respaldo y se mantuvieron las consecuencias registradas por el equipo en los ADR. Las consecuencias se tomaron de la evidencia previamente escrita por el equipo. |
 
-## 8. Cierre de observaciones y alcance de P4
+## 8. Lo que falta para P4
 
-El cuadro cruza las observaciones de la primera entrega con el estado del código revisado. Las mediciones de E2 y del correo tienen evidencia propia. Para las otras metas se indica el alcance comprobado.
+En la Entrega 1 quedaron pendientes los componentes de P4 y la verificación completa de algunos escenarios. El primer cuadro dice qué se cumplió; el segundo, qué se hizo con cada observación de P2. Cada fila enlaza el commit o el pull request de la corrección.
 
-Tabla 8.1. Observaciones de P2 y estado al cierre
+Tabla 8.1. Pendientes de la Entrega 1
 
-| Observación de P2 | Qué cambió | Estado | Dónde está la evidencia |
-| --- | --- | --- | --- |
-| Prioridad e instrumentos | Desempate explícito. Tokens, siembra y Compose versionados. | Atendida | Sección 2; PR #32, #39 y #65. |
-| C4 y repositorio | Se corrigieron fechas y pies; siete paquetes y un repositorio. La figura 3.3 muestra el puerto y los dos adaptadores. | Atendida | Sección 3; PR #37, #70 y #74. |
-| ADR y reglas de negocio | Se añadió ADR-0005 y el mapa de reglas del sistema. Se atendió el PR #1. | Atendida | Sección 4; PR #1, #16 y #17. |
-| Rodaja y reglas | Entidad, error sin HTTP y reglas de capas, npm y resolución. | Atendida | Sección 6; PR #23, #26, #57 y #102. |
-| Arranque y build | Se distinguió raíz del clon de carpeta npm; README explica API, portal, panel y dependencias. | Atendida | Secciones 1 y 11. |
-| Identidad e historial | Se agregó .mailmap y se usaron issues y ramas por tarea. Lab14 cerró por squash. | Atendida con alcance | PR #49 y #102. |
-| Participación | Un puntaje por persona y una marca por responsabilidad. | Atendida | Informe de participación P4. |
-| Verificación E1, E3, E4, E6 | Hay instrumentos o pruebas parciales; falta evidencia de las campañas completas descritas. | Pendiente | Secciones 2 y 6. |
-| Persistencia y resiliencia | La rodaja es intercambiable. Se mantiene el riesgo de escrituras concurrentes y de entrega de eventos ante un reinicio. | Pendiente | ADR-0002 y sección 10. |
+| Lo pendiente en P2 | Estado en P4 | Dónde está la evidencia |
+| --- | --- | --- |
+| Partición en módulos y reglas de límites en el build (Lab09) | Cumplido | [6c887c8](https://github.com/ricco-drs/sistema-reclamos/commit/6c887c8) y [fca8e51](https://github.com/ricco-drs/sistema-reclamos/commit/fca8e51) (PR #67 y #68); sección 9. |
+| Contrato OpenAPI acordado con un consumidor (Lab10) | Cumplido | [082cc2a](https://github.com/ricco-drs/sistema-reclamos/commit/082cc2a) y [8e5eef2](https://github.com/ricco-drs/sistema-reclamos/commit/8e5eef2) (PR #63 y #62); sección 10. |
+| Flujo por eventos del registro (Lab10) | Cumplido | [6145c1d](https://github.com/ricco-drs/sistema-reclamos/commit/6145c1d) (PR #58) y [d775631](https://github.com/ricco-drs/sistema-reclamos/commit/d775631) (PR #46); sección 10.3. |
+| Despliegue con Docker Compose (Lab11) | Cumplido | [6923d76](https://github.com/ricco-drs/sistema-reclamos/commit/6923d76) (PR #29) y [d2977e1](https://github.com/ricco-drs/sistema-reclamos/commit/d2977e1) (PR #69); sección 11. |
+| Experimento de resiliencia del correo (Lab11) | Cumplido | [a3c324a](https://github.com/ricco-drs/sistema-reclamos/commit/a3c324a) (PR #73); sección 11.3. |
+| Medición de E2 antes y después (Lab12) | Cumplido | [d06db90](https://github.com/ricco-drs/sistema-reclamos/commit/d06db90) (hipótesis, PR #80) y [4c7c4fb](https://github.com/ricco-drs/sistema-reclamos/commit/4c7c4fb) (PR #84); sección 12. |
+| Backlog de deuda y refactorización (Lab13 y Lab14) | Cumplido | [15b698f](https://github.com/ricco-drs/sistema-reclamos/commit/15b698f) (PR #95) y [ea7f374](https://github.com/ricco-drs/sistema-reclamos/commit/ea7f374) (PR #102); sección 13. |
+| Registro como ADR de las decisiones de P4 (módulos, eventos, correo y bandeja) | Cumplido | [b4774f8](https://github.com/ricco-drs/sistema-reclamos/commit/b4774f8) (PR #103); ADR-0006 a ADR-0009 en la sección 4. |
+| Campañas completas de verificación de E1, E3, E4 y E6 | Parcial | Hay instrumentos y pruebas parciales (tokens, siembra y Compose: PR #32, #39 y #65), pero no las corridas completas descritas. Secciones 2 y 6. |
+| Entrega durable de eventos y escrituras concurrentes | No cumplido | El bus es local al proceso y la protección del reenvío no cubre dos envíos simultáneos. ADR-0002 y secciones 2.1 y 10.3. |
+| Operaciones que requieren anulación en lugar de borrado y observaciones abiertas del recorrido cognitivo | No cumplido | Quedó registrado en la sección 8 de docs/arquitectura.md ([issue #56](https://github.com/ricco-drs/sistema-reclamos/issues/56)). |
+
+Tabla 8.2. Observaciones de P2 atendidas
+
+| Observación del profesor | Qué se hizo | Dónde está la evidencia |
+| --- | --- | --- |
+| Prioridad e instrumentos de los escenarios | Desempate explícito en la priorización. Tokens, siembra y Compose versionados. | [PR #65](https://github.com/ricco-drs/sistema-reclamos/pull/65), [PR #32](https://github.com/ricco-drs/sistema-reclamos/pull/32) y [PR #39](https://github.com/ricco-drs/sistema-reclamos/pull/39); sección 2. |
+| C4 y repositorio | Se corrigieron fechas y pies; siete paquetes y un repositorio. La figura 3.3 muestra el puerto y sus dos adaptadores. | [PR #37](https://github.com/ricco-drs/sistema-reclamos/pull/37), [PR #70](https://github.com/ricco-drs/sistema-reclamos/pull/70) y [PR #74](https://github.com/ricco-drs/sistema-reclamos/pull/74); sección 3. |
+| ADR y reglas de negocio | Se añadió el ADR-0005 y el mapa de reglas del sistema. Se atendió el PR #1. | [PR #16](https://github.com/ricco-drs/sistema-reclamos/pull/16) y [PR #17](https://github.com/ricco-drs/sistema-reclamos/pull/17); sección 4. |
+| Rodaja y reglas de arquitectura | Entidad, error sin HTTP y reglas de capas, de paquetes npm y de resolución. | [PR #23](https://github.com/ricco-drs/sistema-reclamos/pull/23), [PR #26](https://github.com/ricco-drs/sistema-reclamos/pull/26), [PR #57](https://github.com/ricco-drs/sistema-reclamos/pull/57) y [PR #102](https://github.com/ricco-drs/sistema-reclamos/pull/102); sección 6. |
+| Arranque y build | Se distinguió la raíz del clon de la carpeta npm; el README explica API, portal, panel y dependencias. | [PR #29](https://github.com/ricco-drs/sistema-reclamos/pull/29), [PR #69](https://github.com/ricco-drs/sistema-reclamos/pull/69) y [PR #86](https://github.com/ricco-drs/sistema-reclamos/pull/86); secciones 1 y 11. |
+| Identidad e historial | Se agregó .mailmap y se usaron issues y ramas por tarea. Los laboratorios 13 y 14 se integraron con squash. | [PR #49](https://github.com/ricco-drs/sistema-reclamos/pull/49), [PR #95](https://github.com/ricco-drs/sistema-reclamos/pull/95) y [PR #102](https://github.com/ricco-drs/sistema-reclamos/pull/102). |
+| Participación | Un puntaje por persona y una marca por responsabilidad. | Informe de participación de P4, entregado aparte; tabla 6.2. |
 
 ## 9. Módulos y límites
 
+### 9.1 Las dos particiones comparadas
+
 Se compararon dos formas de empezar desde la misma API de 41 rutas. En A habría un paquete por capa para todo el backend. En B, cada capacidad conserva sus capas dentro del módulo que la posee. En ambas se conserva un despliegue Express y una base compartida [2].
 
-Tabla 9.1. Alternativas de partición
+Tabla 9.1. Particiones comparadas
 
 | Criterio | A · Por capas técnicas | B · Por módulos de negocio |
 | --- | --- | --- |
@@ -856,7 +879,11 @@ Tabla 9.1. Alternativas de partición
 
 Elegimos B. El criterio se fijó antes de comparar: gana la partición que tenga ventaja en el primer escenario del orden de prioridad. E1 decidió porque el registro queda reunido en reclamos y la ventana llega por un contrato. También se benefician E3 y E4 al poder montar las piezas que necesitan las pruebas.
 
-### 9.1 Cómo se aplica en el build
+Qué perdemos: hubo que mudar las rutas de la rodaja a backend/modulos/reclamos/ y a backend/compartido/, hay más reglas que mantener, el módulo acceso se le pasa a cada módulo y compartido puede volverse un cajón de sastre si no se vigila. Cambiaríamos de idea si los commits del backend tocaran dos o más módulos a la vez de forma habitual, si cada semana aparecieran puertos nuevos entre módulos, si un módulo necesitara leer las tablas de otro o si compartido empezara a recibir reglas de negocio [2].
+
+### 9.2 Archivo de construcción
+
+sistema-reclamos/package.json declara los módulos como workspaces de npm. Cada módulo tiene su propio package.json con nombre @tefiis/…, sus dependencias y un exports que solo deja entrar por su index.js.
 
 Tabla 9.2. Responsabilidades de los módulos
 
@@ -872,63 +899,269 @@ Tabla 9.2. Responsabilidades de los módulos
 
 **sistema-reclamos/package.json · fragmento**
 
-```text
-"workspaces": [
-"backend/compartido",
-"backend/modulos/*"
-],
-"scripts": {
+```
+{
+  "name": "interfaz-tefiis",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend/compartido",
+    "backend/modulos/*"
+  ],
+  "scripts": {
+    "test": "node --test \"backend/**/*.test.js\"",
+    "test:modulos": "npm test --workspaces --if-present",
+    "arch:check": "depcruise backend --config .dependency-cruiser.cjs",
+    "api:generar": "node scripts/generar-interfaces.mjs",
+    "api:verificar": "node scripts/generar-interfaces.mjs --verificar"
+  },
+  "dependencies": {
+    "@tefiis/acceso": "0.0.0",
+    "@tefiis/compartido": "0.0.0",
+    "@tefiis/configuracion": "0.0.0",
+    "@tefiis/documentos": "0.0.0",
+    "@tefiis/notificaciones": "0.0.0",
+    "@tefiis/reclamos": "0.0.0",
+    "@tefiis/tefi": "0.0.0",
+    […]
+  }
+}
 ```
 
 Cada módulo define sus dependencias y exporta la entrada index.js. server.js inyecta la sesión, los accesos a datos y los puertos y monta los routers. Dependency Cruiser bloquea imports entre módulos, entradas internas, dependencias que vuelven al arranque y paquetes que el módulo no declaró. Las reglas y sus pruebas corren en GitHub Actions.
 
-Evidencia. [Comparación de alternativas y build modular](particiones.md)
+### 9.3 Reglas de límites en el build
 
-Evidencia. [Evidencia de los límites activados](evidencias/lab09-reglas-de-limites.txt)
+Las reglas viven en .dependency-cruiser.cjs y corren con npm run arch:check en GitHub Actions. dominio-sin-paquetes es la regla del Lab10 que prohíbe el framework y cualquier paquete de npm dentro del dominio; las demás son los límites del Lab09.
 
-### 9.2 Qué módulo se extraería si hiciera falta
+**sistema-reclamos/.dependency-cruiser.cjs · fragmento**
+
+```
+module.exports = {
+  forbidden: [
+    // ── Capas, dentro de cada módulo (Lab06 y Lab10) ──
+    {
+      name: 'dominio-sin-paquetes',
+      comment: 'El dominio no puede importar paquetes de npm (express, firebase-admin, @supabase/supabase-js, etc.).',
+      severity: 'error',
+      from: { path: '^backend/modulos/[^/]+/dominio/' },
+      to: {
+        dependencyTypes: ['npm', 'npm-dev', 'npm-optional', 'npm-peer',
+                          'npm-bundled', 'npm-no-pkg', 'npm-unknown'],
+      },
+    },
+    // ── Límites entre módulos (Lab09) ──
+    {
+      name: 'modulo-no-importa-otro-modulo',
+      comment: 'Un módulo no importa a otro. Lo que necesita de otro se lo pasa server.js por un puerto.',
+      severity: 'error',
+      from: { path: '^backend/modulos/([^/]+)/' },
+      to: { path: '^backend/modulos/', pathNot: '^backend/modulos/$1/' },
+    },
+    {
+      name: 'entrada-publica-de-los-modulos',
+      comment: 'Desde fuera de un módulo solo se entra por su index.js, que es lo que exporta su paquete.',
+      severity: 'error',
+      from: { pathNot: '^backend/modulos/' },
+      to: { path: '^backend/modulos/[^/]+/', pathNot: '^backend/modulos/[^/]+/index\\.js$' },
+    },
+    {
+      name: 'paquetes-declarados',
+      comment: 'Cada módulo declara en su propio package.json los paquetes de npm que importa.',
+      severity: 'error',
+      from: { path: '^backend/(modulos/[^/]+|compartido)/' },
+      to: { dependencyTypes: ['npm-no-pkg', 'npm-unknown'] },
+    },
+    // […] También: sin-resolver, dominio-limpio, aplicacion-sin-infraestructura,
+    //     compartido-no-importa-modulos, modulo-no-importa-el-arranque y
+    //     entrada-publica-de-compartido.
+  ],
+  options: {
+    doNotFollow: { path: 'node_modules' },
+    // Resuelve los subpaquetes que npm declara en package.json mediante exports (Lab14).
+    enhancedResolveOptions: {
+      exportsFields: ['exports'],
+      conditionNames: ['import', 'require', 'node', 'default'],
+    },
+  },
+};
+```
+
+Evidencia. [Corrida de CI en verde del commit revisado (pruebas y arch:check)](https://github.com/ricco-drs/sistema-reclamos/actions/runs/48910724304)
+
+Evidencia. [Comparación de alternativas y build modular](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/particiones.md)
+
+Evidencia. [Evidencia de los límites activados](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/evidencias/lab09-reglas-de-limites.txt)
+
+### 9.4 Candidato a servicio aparte
 
 Si la carga del cierre de matrícula exigiera escalar por separado, el primer candidato sería reclamos. E1 concentra allí los envíos en ráfaga y E2 las lecturas de bandeja. Antes haría falta resolver el acceso a los datos que siguen compartidos, explicitar la política de recepción y asegurar la publicación del evento con persistencia. La medición disponible no justifica una extracción hoy.
 
 ## 10. Contrato OpenAPI y flujo por eventos
 
-### 10.1 Contrato acordado con el consumidor
+### 10.1 Contrato
 
 El contrato versionado es OpenAPI 3.0.3, versión 2.0.2 de la API. Cubre 18 rutas /api/admin/* y POST /api/reclamos. El Equipo 4 revisó el registro por medio de Benjamín, con Ricco y Christopher por TEFIIS, los días 20 y 21 de noviembre. El acta registra las decisiones y la evidencia de implementación [3].
 
-**docs/api/openapi.yaml · fragmento**
+Este es el fragmento de la operación POST /api/reclamos, con su petición, sus respuestas y sus errores. Se omiten, donde se indica, partes de la descripción y algunos ejemplos.
 
-```text
-/api/reclamos:
-post:
-tags: [Reclamos del estudiante]
-operationId: registrarReclamo
-summary: Registra un reclamo del estudiante
-description: |
-Crea un reclamo a nombre del estudiante de la sesión, con el número
-`REC-AAAA-NNNN`, que sale de la secuencia de PostgreSQL (ADR-0003) y no
-se repite. El correo sale siempre del token, nunca del cuerpo.
+**docs/api/openapi.yaml · POST /api/reclamos**
+
+```yaml
+  /api/reclamos:
+    post:
+      tags: [Reclamos del estudiante]
+      operationId: registrarReclamo
+      summary: Registra un reclamo del estudiante
+      description: |
+        Crea un reclamo a nombre del estudiante de la sesión, con el número
+        `REC-AAAA-NNNN`, que sale de la secuencia de PostgreSQL (ADR-0003) y no
+        se repite. El correo sale siempre del token, nunca del cuerpo.
+        [… se omiten el orden de las comprobaciones, cursos, reenvío, evento y avisos;
+        el texto completo está en docs/api/openapi.yaml …]
+      security:
+        - sesionEstudiante: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NuevoReclamo'
+            examples:
+              reclamoMinimo:
+                summary: Solo los campos obligatorios
+                value:
+                  categoria: Matrícula
+                  descripcion: Mi boleta no muestra Física I, sección B, aunque me matriculé.
+      responses:
+        '201':
+          description: Reclamo creado. Se publica `ReclamoRegistrado`.
+          headers:
+            Location:
+              $ref: '#/components/headers/Location'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReclamoCreado'
+              examples:
+                conUnCursoDescartado:
+                  summary: Una sección no pertenecía al curso (pedido sin avisos)
+                  value:
+                    id: REC-2026-0413
+                    estado: PENDIENTE
+                    creado_en: '2026-11-21T15:44:02Z'
+                    cursos_descartados:
+                      - lista: matricular
+                        codigo: BFI01
+                        seccion: Q
+                        motivo: SECCION_NO_PERTENECE
+        '200':
+          description: Reenvío dentro de los 10 minutos. Se devuelve el reclamo que ya existía; no se crea otro, no se guarda nada del segundo envío y no se publica el evento.
+          headers:
+            Location:
+              $ref: '#/components/headers/Location'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReclamoExistente'
+              example:
+                id: REC-2026-0412
+                creado_en: '2026-11-21T15:42:10Z'
+        '400':
+          description: El cuerpo no se puede procesar o le faltan datos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDeReclamo'
+              examples:
+                cuerpoInvalido:
+                  value:
+                    codigo: CUERPO_INVALIDO
+                    error: El cuerpo de la petición no es JSON válido o pasa de 1 MB.
+                datosIncompletos:
+                  value:
+                    codigo: DATOS_INCOMPLETOS
+                    error: Categoría y descripción son requeridas.
+                [… se omiten DESCRIPCION_DEMASIADO_LARGA, CODIGO_UNI_INVALIDO y DEMASIADAS_PRUEBAS …]
+        '401':
+          description: Falta el token de sesión o ya no es válido. El estudiante tiene que volver a verificar su correo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDeReclamo'
+              examples:
+                sinSesion:
+                  value:
+                    codigo: SESION_REQUERIDA
+                    error: Sesión requerida. Verifica tu correo primero.
+        '403':
+          description: Una prueba o un documento no está en la carpeta del estudiante de la sesión.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDeReclamo'
+              examples:
+                pruebaAjena:
+                  value:
+                    codigo: PRUEBA_AJENA
+                    error: Alguno de los archivos adjuntos no te pertenece.
+        '409':
+          description: El estado del proceso no permite recibir reclamos. No sirve reintentar hasta que el Tercio vuelva a abrir.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDeReclamo'
+              examples:
+                ventanaCerrada:
+                  value:
+                    codigo: VENTANA_CERRADA
+                    error: La ventana de reclamos está cerrada en este momento. Vuelve a intentarlo cuando El Tercio la habilite.
+        '500':
+          description: Falla no prevista del servidor.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDeReclamo'
+        '503':
+          description: |
+            La plataforma no puede atender por ahora. Con `SIN_NUMERO_DISPONIBLE`
+            se puede reintentar después de los segundos que indica `Retry-After`.
+            Con `SISTEMA_EN_PAUSA`, la pausa dura hasta que el Tercio la desactive.
+          headers:
+            Retry-After:
+              $ref: '#/components/headers/RetryAfter'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDeReclamo'
 ```
-
-Tabla 10.1. Cambios acordados con el Equipo 4
-
-| Caso | Antes | Contrato implementado |
-| --- | --- | --- |
-| Alta y reenvío | Alta con 200 y sin Location. | Alta 201. Reenvío reconocido 200. Ambos con Location. |
-| Errores | Mensajes libres y JSON inválido con 500. | Código estable y JSON inválido con 400 CUERPO_INVALIDO. |
-| Ventana y ciclo | 503, que invita a reintentar. | 409. Retry-After solo acompaña SIN_NUMERO_DISPONIBLE. |
-| Cursos y documentos | Descartes silenciosos; faltaban comprobaciones de propiedad y formato UNI. | cursos_descartados en el alta; rechazo de documentos ajenos y de código UNI inválido. |
-| Descripción | Regía solo el límite del cuerpo. | 5 000 caracteres como máximo. |
 
 El contrato distingue alta, reenvío y error. El cliente compara codigo, y el texto de error queda para mostrarlo a la persona. npm run api:generar genera las interfaces TypeScript y npm run api:verificar comprueba que coincidan con el YAML. La bandeja sigue devolviendo un arreglo en 2.0.2; la paginación se aplica a la consulta interna. El uso del cliente generado en el registro sigue en el backlog.
 
-Evidencia. [Contrato OpenAPI 2.0.2](api/openapi.yaml)
+Evidencia. [Contrato OpenAPI 2.0.2](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/api/openapi.yaml)
 
-Evidencia. [Acta del Equipo 4](api/acta-ambiguedades.md)
+Evidencia. [Evidencia de las interfaces generadas](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/evidencias/lab10-interfaces-generadas.txt)
 
-Evidencia. [Evidencia de las interfaces generadas](evidencias/lab10-interfaces-generadas.txt)
+### 10.2 Acta de ambigüedades y correcciones
 
-### 10.2 Registro y avisos
+Benjamín, del Equipo 4, revisó el registro como consumidor los días 20 y 21 de noviembre. El cuadro resume lo que señaló y cómo quedó el contrato; el acta completa está en el Anexo B [3].
+
+Tabla 10.1. Ambigüedades y correcciones
+
+| Ambigüedad señalada | Corrección aplicada | Commit |
+| --- | --- | --- |
+| Los errores traían solo un mensaje libre, que puede cambiar. | Cada error trae un codigo estable de una lista cerrada. | [082cc2a](https://github.com/ricco-drs/sistema-reclamos/commit/082cc2a) · [8e5eef2](https://github.com/ricco-drs/sistema-reclamos/commit/8e5eef2) |
+| Crear respondía 200 sin Location. | Crear responde 201 con Location; el 200 queda para el reenvío. | [082cc2a](https://github.com/ricco-drs/sistema-reclamos/commit/082cc2a) · [8e5eef2](https://github.com/ricco-drs/sistema-reclamos/commit/8e5eef2) |
+| Un JSON inválido respondía 500. | 400 CUERPO_INVALIDO. | [2a40337](https://github.com/ricco-drs/sistema-reclamos/commit/2a40337) |
+| La ventana o el ciclo cerrados respondían 503, que invita a reintentar. | 409 VENTANA_CERRADA y CICLO_CERRADO; Retry-After solo con SIN_NUMERO_DISPONIBLE. | [082cc2a](https://github.com/ricco-drs/sistema-reclamos/commit/082cc2a) · [8e5eef2](https://github.com/ricco-drs/sistema-reclamos/commit/8e5eef2) |
+| H1. En un reenvío, los cursos del segundo envío se descartaban sin avisar. | El contrato aclara que un reenvío devuelve el reclamo existente y no guarda nada del segundo envío. | [082cc2a](https://github.com/ricco-drs/sistema-reclamos/commit/082cc2a) |
+| H2. El reenvío se reconoce solo por la descripción. | Se mantiene y se explica en el contrato, con el riesgo conocido de E1. | [082cc2a](https://github.com/ricco-drs/sistema-reclamos/commit/082cc2a) |
+| H3. No estaba definido el orden entre 401 y las comprobaciones de pausa, ciclo y ventana. | El contrato define el orden: 400, 401, 503, 409, 400 y 403. | [082cc2a](https://github.com/ricco-drs/sistema-reclamos/commit/082cc2a) |
+| H4. descripcion no tenía largo máximo. | maxLength de 5 000 y 400 DESCRIPCION_DEMASIADO_LARGA. | [082cc2a](https://github.com/ricco-drs/sistema-reclamos/commit/082cc2a) · [8e5eef2](https://github.com/ricco-drs/sistema-reclamos/commit/8e5eef2) |
+| H5. El 200 del reenvío no llevaba Location. | El 200 también lleva Location. | [082cc2a](https://github.com/ricco-drs/sistema-reclamos/commit/082cc2a) · [8e5eef2](https://github.com/ricco-drs/sistema-reclamos/commit/8e5eef2) |
+| Las respuestas de los interruptores no tenían nombre (salían como InlineObject). | Contrato 2.0.1 con InterruptorActivoGuardado e InterruptorEnabledGuardado. | [7277a68](https://github.com/ricco-drs/sistema-reclamos/commit/7277a68) |
+
+### 10.3 Flujo por eventos
 
 El portal pide los avisos con avisos: "api". Al guardar un reclamo nuevo, el caso de uso publica ReclamoRegistrado en el bus en proceso y responde 201 con Location. El correo y el expediente M2 lo consumen en notificaciones. El reenvío reconocido devuelve 200 y no publica un segundo evento.
 
@@ -938,35 +1171,198 @@ Figura 10.1. Secuencia del registro y el envío de avisos
 
 server.js conecta el bus con los consumidores. El de M2 consulta la descripción por FuenteDeExpedientes para conservar el evento v1. El portal conserva llamadas directas cuando la respuesta no confirma los avisos. El bus es local al proceso; aislar al consumidor mejora el tiempo de respuesta del registro, pero no acredita entrega durable si la API cae.
 
-Evidencia. [Secuencia, contrato y verificación del evento](api/eventos.md)
+Evidencia. [Secuencia, contrato y verificación del evento](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/api/eventos.md)
 
-Evidencia. [Evidencia funcional con el bus conectado](evidencias/lab10-bus-conectado.txt)
+### 10.4 Evidencia de que funciona
+
+Las pruebas de la transición y la prueba de extremo a extremo con server.js real, PostgREST y proveedores falsos muestran que un registro publica un solo evento, que el correo y el expediente llegan a sus consumidores y que un reenvío no vuelve a notificar. En Compose, docker/probar-eventos-compose.mjs comprueba además el 201 con Location del contrato vigente (sección 11.3).
+
+**docs/evidencias/lab10-bus-conectado.txt · fragmento**
+
+```
+# Evidencia: bus de ReclamoRegistrado, correo con timeout y M2 conectados en server.js (#51)
+# Comandos, desde sistema-reclamos/: npm test; npm run arch:check; node pruebas/probar-registro-con-bus.mjs
+
+$ node --test backend/tests/transicionAvisos.test.js
+ok 1 - front anterior (sin avisos): registra el reclamo, no publica el evento y no confirma
+ok 2 - front nuevo (avisos: "api"): publica un solo evento y lo confirma en la respuesta
+ok 3 - el campo avisos no se guarda en el reclamo
+ok 4 - reintento del front nuevo: devuelve el mismo reclamo, lo confirma y no publica otra vez
+ok 5 - un error no confirma avisos, aunque el front los haya pedido
+ok 6 - otro valor en avisos se trata como el front anterior
+ok 7 - sin transición (cuando ya no quede el front anterior): todo publica y solo se confirma si se pidió
+
+$ node pruebas/probar-registro-con-bus.mjs
+# server.js real contra PostgREST, Brevo y M2 falsos en localhost, sin .env (no toca servicios reales).
+=== Resultados ===
+OK  Sin sesión: esperado 401 | obtenido 401
+OK  Sin categoría: esperado 400, sin avisos en la respuesta | obtenido 400
+OK  Prueba de otro estudiante: esperado 403 | obtenido 403
+OK  Front nuevo: registro: esperado 200 con número y avisos: "api" | obtenido 200 {"success":true,"id":"REC-2026-0042","avisos":"api"}
+OK    un correo de la API: Reclamo registrado: REC-2026-0042 — TEFIIS → estudiante-001@prueba.test | correos=1, expedientes=1
+OK    un expediente en M2, con la descripción: esperado 1 | obtenido 1
+OK    actividad registrada: esperado reclamo_creado | obtenido reclamo_creado
+OK  Front nuevo: reintento del mismo texto: esperado duplicado, sin envío
+[…]
+# Nota: esta corrida es de la rama del #51, antes del contrato 2.0.0 (#62), que cambió el alta a 201.
+```
+
+Evidencia. [Evidencia funcional con el bus conectado](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/evidencias/lab10-bus-conectado.txt)
 
 ## 11. Despliegue con Docker y experimento de resiliencia
 
-### 11.1 Arranque desde un clon limpio
+### 11.1 Dockerfile y archivo de Compose
 
 El Dockerfile genera la aplicación de estudiantes y empaqueta la API. compose.yaml levanta el portal y la API, PostgreSQL con el esquema de laboratorio, PostgREST y el proxy que conserva la ruta que usa el adaptador. Los healthchecks controlan el orden de arranque. Se ejecuta desde la raíz del clon [4].
 
+Los comentarios que empiezan con # explican cada bloque; el resto se transcribe tal como está en el commit revisado.
+
+**Dockerfile**
+
+```
+# Etapa 1 (build): instala las dependencias con npm ci, genera la aplicación
+# de estudiantes con Vite y quita las dependencias de desarrollo.
+FROM docker.io/library/node:22-bookworm-slim AS build
+
+WORKDIR /app
+COPY sistema-reclamos/ ./
+RUN npm ci && npm run build && npm prune --omit=dev
+
+# Etapa 2 (ejecución): imagen limpia, solo con lo necesario para correr la API
+# y servir el portal ya generado.
+FROM docker.io/library/node:22-bookworm-slim
+
+ENV NODE_ENV=production
+WORKDIR /app
+# Dependencias de producción, el backend con sus módulos (workspaces), el
+# catálogo de cursos que lee server.js y el portal generado en la etapa 1.
+COPY --from=build --chown=node:node /app/package.json ./
+COPY --from=build --chown=node:node /app/node_modules ./node_modules
+COPY --from=build --chown=node:node /app/backend ./backend
+COPY --from=build --chown=node:node /app/src/data/cursos_secciones.json ./src/data/cursos_secciones.json
+COPY --from=build --chown=node:node /app/dist ./dist
+# Script de arranque del contenedor.
+COPY --chown=node:node docker/iniciar.mjs ./iniciar.mjs
+RUN mkdir scripts uploads && chown node:node scripts uploads
+
+# Corre sin privilegios de root. 3005: API; 4173: portal.
+USER node
+EXPOSE 3005 4173
+CMD ["node", "iniciar.mjs"]
+```
+
+**compose.yaml**
+
+```yaml
+services:
+  # API y portal, construidos con el Dockerfile de la raíz. Las variables traen
+  # valores solo de laboratorio; las reales se pasan por el entorno.
+  api:
+    build: .
+    environment:
+      PORT: "3005"
+      ALLOWED_ORIGINS: http://localhost:4173,http://localhost:5173,http://localhost:5174
+      JWT_SECRET: ${JWT_SECRET:-tefiis-jwt-solo-laboratorio}
+      VITE_API_KEY: ${VITE_API_KEY:-clave-simulada-lab11}
+      FIREBASE_SERVICE_ACCOUNT: "${FIREBASE_SERVICE_ACCOUNT:-}"
+      ADMIN_EMAILS: "${ADMIN_EMAILS:-}"
+      # El adaptador de Supabase habla con PostgREST a través del proxy "rest".
+      SUPABASE_URL: http://rest:8080
+      SUPABASE_SERVICE_KEY: solo-laboratorio
+    ports:                       # solo en la máquina local
+      - "127.0.0.1:3005:3005"
+      - "127.0.0.1:4173:4173"
+    depends_on:                  # arranca cuando el proxy responde
+      rest:
+        condition: service_healthy
+    healthcheck:                 # sano cuando /health y el portal responden
+      test: ["CMD", "node", "-e", "Promise.all([3005, 4173].map((port) => fetch('http://127.0.0.1:' + port + (port === 3005 ? '/health' : '/')).then((response) => { if (!response.ok) throw Error(response.status); }))).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # Proxy nginx: conserva la ruta /rest/v1 que usa el adaptador, como en Supabase.
+  rest:
+    image: docker.io/library/nginx:1.28-alpine
+    volumes:
+      - ./docker/rest.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      postgrest:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/rest/v1/reclamos?limit=0"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # PostgREST con el mismo tope de 1 000 filas que Supabase (lo que midió E2).
+  postgrest:
+    image: public.ecr.aws/supabase/postgrest:v16.5
+    environment:
+      PGRST_DB_URI: postgres://tefiis:tefiis-db-solo-laboratorio@db:5432/tefiis
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: tefiis_lab
+      PGRST_DB_MAX_ROWS: "1000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # PostgreSQL 16. Al crearse ejecuta el esquema de laboratorio, las tablas de
+  # cursos resueltos y respuestas, y los permisos del rol de PostgREST.
+  db:
+    image: docker.io/library/postgres:16-alpine
+    environment:
+      POSTGRES_USER: tefiis
+      POSTGRES_PASSWORD: tefiis-db-solo-laboratorio
+      POSTGRES_DB: tefiis
+    volumes:
+      - datos:/var/lib/postgresql/data
+      - ./docker/esquema.sql:/docker-entrypoint-initdb.d/10-esquema.sql:ro
+      - ./sistema-reclamos/sql/cursos_resueltos.sql:/docker-entrypoint-initdb.d/20-cursos-resueltos.sql:ro
+      - ./sistema-reclamos/sql/respuestas_reclamo.sql:/docker-entrypoint-initdb.d/30-respuestas-reclamo.sql:ro
+      - ./docker/permisos.sql:/docker-entrypoint-initdb.d/40-permisos.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "tefiis", "-d", "tefiis"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  datos:
+```
+
+### 11.2 Comando único desde un clon limpio
+
 **Terminal · clon limpio**
 
-```text
+```
 git clone https://github.com/ricco-drs/sistema-reclamos.git
 cd sistema-reclamos
-git checkout ea7f374
+git checkout b4774f8
 docker compose up --build --detach --wait
 docker compose ps
 ```
 
 El portal queda en http://localhost:4173 y la salud de la API en http://localhost:3005/health. El entorno cubre registrar y consultar reclamos con sesiones sintéticas. El panel necesita un proyecto Firebase de prueba; Tefi y los documentos requieren sus servicios de consulta y Storage. Para comprobar correo y M2 se añade compose.eventos.yaml y se usan proveedores simulados.
 
-Evidencia. [Comando, servicios y configuración](../README.md)
+Evidencia. [Comando, servicios y configuración](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/README.md)
 
-### 11.2 Experimento ante una falla del correo
+### 11.3 Experimento de resiliencia
+
+Tabla 11.1. Experimento de resiliencia
+
+| | |
+| --- | --- |
+| Falla inyectada | Simulador de Brevo en modo lento (2 000 ms por envío) y M2 respondiendo 502, en Docker Compose con compose.eventos.yaml. Se enviaron 10 reclamos reales a POST /api/reclamos, uno cada 600 ms. |
+| Qué esperábamos | Sin timeout ni circuito, cada envío iba a esperar toda la demora de Brevo sin pasar a Resend. Con timeout, iba a conmutar a Resend pero seguiría intentando Brevo en cada envío. Con timeout y circuit breaker, después de 3 intentos fallidos el circuito de Brevo se abriría y el resto saldría directo por Resend, siempre con 201 en el registro. Para las corridas A a D la hipótesis se subió en el mismo commit que los resultados; la de la corrida E se publicó antes, en la issue #33. |
+| Comportamiento antes | Corrida A: 10/10 respuestas 201, pero los 10 correos esperaron a Brevo y salieron tarde; la cola de avisos seguía 2 046 ms después del último POST. M2 devolvió 502 en los 10 casos sin afectar el registro. |
+| Patrón aplicado | Timeout por proveedor con AbortSignal.timeout (3 000 ms por defecto; 500 ms en el experimento) y un circuit breaker de opossum por proveedor, con respaldo Brevo → Resend → Mailjet. Valores: volumeThreshold 3, errorThresholdPercentage 50 %, rollingCountTimeout 60 000 ms y resetTimeout 30 000 ms (5 000 ms en la corrida E). La ventana se amplió de los 10 s por defecto de opossum a 60 s para que el circuito también se abra con tráfico espaciado; los errores 400 y 422 no cuentan como caída del proveedor. Código: sistema-reclamos/backend/compartido/correo/enviadorCorreo.js (PR #73). |
+| Comportamiento después | Corrida B (solo timeout): 10 intentos a Brevo y 10 envíos por Resend; cola de 520 ms. Corrida C (timeout y circuito): 3 intentos a Brevo, 10 envíos por Resend y cola de 6 ms. En la corrida E el circuito volvió a cerrarse cuando Brevo se recuperó: Brevo aceptó los cinco avisos del segundo lote. |
+| Evidencia | [docs/resiliencia.md](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/resiliencia.md) (hipótesis, comandos y corridas A–E) y docker/probar-resiliencia-compose.mjs. |
 
 Se simuló Brevo lento, con 2 s de demora, y M2 con 502. Las corridas A, B y C enviaron 10 reclamos a intervalos de 600 ms. Se compararon la cascada original, un timeout de 500 ms y ese mismo timeout con circuit breaker. Los 201 muestran que se guardó el reclamo; las llamadas y la cola muestran el efecto en los consumidores.
 
-Tabla 11.1. Resiliencia con Brevo lento y M2 con 502
+Tabla 11.2. Resiliencia con Brevo lento y M2 con 502
 
 | Corrida | Respuestas 201 | Intentos a Brevo | Envíos aceptados | Cola tras el último POST |
 | --- | --- | --- | --- | --- |
@@ -976,62 +1372,206 @@ Tabla 11.1. Resiliencia con Brevo lento y M2 con 502
 
 M2 produjo 10 errores 502 aislados en las tres corridas. El timeout permitió cambiar de proveedor; con el circuito abierto, las siguientes solicitudes pasaron al respaldo sin esperar a Brevo. La corrida E hizo dos lotes de cinco reclamos. Al fallar Brevo, Resend aceptó los cinco avisos; al recuperarse Brevo y cumplirse la espera de medio abierto, Brevo aceptó los cinco del segundo lote. Las dos fases devolvieron cinco 201. El experimento se hizo con simuladores y mide el comportamiento de esos lotes.
 
-Evidencia. [Hipótesis, comandos, corridas A–E y resultados](resiliencia.md)
+Evidencia. [Hipótesis, comandos, corridas A–E y resultados](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/resiliencia.md)
 
 ## 12. Medición y mejora
 
-### 12.1 Hipótesis y condiciones
+### 12.1 Hipótesis del cuello de botella
 
-La hipótesis E2 se publicó antes del script y de las corridas en main (PR #80). Se esperaba que la consulta sin paginar de la bandeja perdiera 500 de 1 500 reclamos por el límite de PostgREST, aun con la latencia dentro del umbral. La estimación inicial de p95 fue 200 ms. E2 exige p95 menor a 1,5 s y cero faltantes [5].
+La hipótesis se escribió el 25 de noviembre, antes del script y de la primera medición, y entró a main con el [PR #80](https://github.com/ricco-drs/sistema-reclamos/pull/80) ([d06db90](https://github.com/ricco-drs/sistema-reclamos/commit/d06db90)). Se transcribe tal como se escribió [5]:
 
-Se usó k6 con 10 usuarios virtuales durante 3 min, con 1 s de pausa por iteración y los mismos 1 500 reclamos sembrados. Las dos fases corrieron en Docker Desktop sobre Windows, en la misma máquina con Intel Core i7-12700H y 15,6 GB de RAM. En cada fase se hicieron tres corridas y se descartó la primera en frío.
+**docs/mediciones/hipotesis.md · Hipótesis del equipo**
 
-### 12.2 Línea base y mejora que se probó
+```
+## Hipótesis del equipo
 
-PostgREST devolvía 1 000 de las 1 500 filas con respuesta exitosa. El costo principal fue procesar el JSON. La mejora fue cambiar la consulta de la bandeja por sbRestTodo, que lee páginas de 1 000 y ordena por fecha e id para desempatar. El panel siguió recibiendo un solo arreglo.
+- Componente que creemos que limita el rendimiento: el componente de bandeja de reclamos es el que más limita el rendimiento. Lo concreto es la consulta: GET /api/admin/reclamos ejecuta sbRest('/reclamos?select=*&order=created_at.desc') sin paginación. Le pide a PostgREST todos los reclamos, con todas sus columnas, en una sola respuesta.
+- Por qué lo creemos: creemos que es porque se hace sin paginación.
+- Qué esperamos que pase por no paginar: PostgREST devuelve como máximo 1 000 filas y corta el resto sin avisar (PGRST_DB_MAX_ROWS en el compose.yaml de develop). El mismo E2 lo dice, «sin PostgREST nunca aparece el corte de 1 000 filas», y en producción ya nos pasó con la columna «atendido por». Como la bandeja ordena del más nuevo al más antiguo, con 1 500 reclamos va a listar 1 000 y van a faltar los 500 más antiguos. La latencia puede cumplir, pero E2 falla por los faltantes.
+- p95 esperado: 200 ms con 10 usuarios virtuales durante 3 minutos. Con los 1 500 reclamos sembrados, calculamos que la respuesta de la bandeja pesa casi 0,9 MB, y pasa por la base, PostgREST, el proxy y la API, con unas decenas de milisegundos en cada uno.
+- Dónde creemos que está el costo: no en la consulta, porque ordenar 1 500 filas es nada aunque no haya índice por fecha, sino en el tamaño de lo que se devuelve: la base lo convierte a JSON, PostgREST y el proxy lo pasan, y la API lo decodifica y lo vuelve a codificar.
+- Qué más esperamos: unas 9 solicitudes por segundo (con 10 usuarios y la pausa de 1 s no puede pasar de 10) y 0 % de errores HTTP.
+- Qué demostraría que nos equivocamos: que la bandeja traiga los 1 500, que el p95 pase de 1,5 s o que el EXPLAIN ANALYZE muestre que la consulta sola se lleva la mayor parte del tiempo.
+- Fecha y quiénes la acordaron: 25 de noviembre de 2026, todo el equipo.
+```
 
-Tabla 12.1. Comparación con 1 500 reclamos
+### 12.2 Script de carga y condiciones
 
-| Métrica | Antes · corrida 2 | Antes · corrida 3 | Después · corrida 2 | Después · corrida 3 |
-| --- | --- | --- | --- | --- |
-| Latencia p95 | 28,1 ms | 27,7 ms | 38,3 ms | 41,5 ms |
-| Solicitudes/s | 9,68 | 9,69 | 9,56 | 9,54 |
-| Errores HTTP | 0 % | 0 % | 0 % | 0 % |
-| Faltantes por respuesta | 500 | 500 | 0 | 0 |
+**carga/escenario.js · fragmento**
+
+```
+// Escenario E2 de docs/escenarios.md, la bandeja del panel del Tercio (Lab12).
+// Medida: latencia p95 menor a 1,5 s y 0 reclamos faltantes, es decir, el total
+// listado coincide con count(*) de la tabla.
+import http from 'k6/http';
+import { check, fail, sleep } from 'k6';
+import { Trend } from 'k6/metrics';
+
+// Por cada respuesta: cuántos reclamos de la tabla no llegaron a la bandeja.
+const faltantes = new Trend('reclamos_faltantes');
+
+export const options = {
+  // La carga de E2: 10 usuarios virtuales durante 3 minutos.
+  vus: 10,
+  duration: '3m',
+  thresholds: {
+    // Umbral de E2: p95 de la bandeja por debajo de 1,5 s...
+    'http_req_duration{escenario:bandeja}': ['p(95)<1500'],
+    // ...y ningún reclamo faltante en ninguna respuesta.
+    reclamos_faltantes: ['max==0'],
+  },
+};
+
+export default function ({ token, total }) {
+  const r = http.get(`${BASE}/api/admin/reclamos`, {
+    headers: { Authorization: `Bearer ${token}` },
+    tags: { escenario: 'bandeja' },
+  });
+
+  // Se cuentan los id distintos, no los elementos: un reclamo repetido no
+  // puede tapar a uno que falta.
+  let listados = 0;
+  if (r.status === 200) listados = new Set(r.json().map((reclamo) => reclamo.id)).size;
+  faltantes.add(total - listados);
+
+  check(r, { 'la bandeja responde 200': (x) => x.status === 200 });
+  check(listados, { 'la bandeja trae todos los reclamos': (n) => n === total });
+
+  // Cada miembro del Tercio recarga como máximo una vez por segundo.
+  sleep(1);
+}
+```
+
+Tabla 12.1. Condiciones de la prueba
+
+| | |
+| --- | --- |
+| Usuarios virtuales | 10 durante 3 minutos, con 1 s de pausa por iteración. Tres corridas por fase; se descartó la primera, en frío. |
+| Datos | 1 500 reclamos sembrados con scripts/sembrar-reclamos.js (REC-2026-1001 a REC-2026-2500) sobre una base vacía. |
+| Máquina | Intel Core i7-12700H (20 hilos) y 15,6 GB de RAM, Windows 11, Docker Desktop con 20 CPU y 7,6 GB asignados. k6 1.8.2 dentro de la red de Compose. |
+| Commits medidos | Antes: [a3a73c2](https://github.com/ricco-drs/sistema-reclamos/commit/a3a73c2). Después: [ae01f19](https://github.com/ricco-drs/sistema-reclamos/commit/ae01f19) (única mejora). En main entró con el [PR #84](https://github.com/ricco-drs/sistema-reclamos/pull/84). |
+
+### 12.3 Resultados antes y después
+
+Tabla 12.2. Resultados antes y después de la mejora
+
+| Medida | Antes (corridas 2 y 3) | Después (corridas 2 y 3) | Cambio |
+| --- | --- | --- | --- |
+| p95 (ms) | 28,1 y 27,7 | 38,3 y 41,5 | Sube entre 10 y 14 ms; sigue muy por debajo de 1 500 ms. |
+| Throughput (peticiones por segundo) | 9,68 y 9,69 | 9,56 y 9,54 | −1,3 %; lo fija la pausa de 1 s de los 10 usuarios. |
+| Tasa de error (%) | 0 | 0 | Sin cambio. |
+| Reclamos faltantes por respuesta | 500 de 1 500 | 0 de 1 500 | E2 pasa a cumplirse. |
+| Carga aplicada | 10 VU, 3 min, 1 500 reclamos | 10 VU, 3 min, 1 500 reclamos | La misma. |
 
 ![e2 medicion](informe-img/p4-e2-medicion.png)
 
 Figura 12.1. Latencia y completitud antes y después de paginar
 
+### 12.4 La mejora
+
+Dónde estaba el cuello de botella. Con la carga de E2 ningún contenedor estaba saturado: en docker stats la API usó 15 % de CPU de media y 38 % de máximo, y la base 8,5 % y 19 %. Lo que hacía fallar a E2 era la consulta sin paginar: nginx mostraba siempre respuestas de PostgREST de 929 502 bytes, el tamaño de 1 000 filas, porque PGRST_DB_MAX_ROWS corta en 1 000. El EXPLAIN ANALYZE de la consulta que arma PostgREST mostró que leer y ordenar las filas tarda 1,3 ms y que convertirlas a JSON lleva el total a 6,7 ms: el costo está en el tamaño de la respuesta, no en la consulta.
+
+La mejora. En [ae01f19](https://github.com/ricco-drs/sistema-reclamos/commit/ae01f19) GET /api/admin/reclamos pasó de sbRest a sbRestTodo, que recorre PostgREST por páginas de 1 000 filas con Range y ordena por created_at e id para desempatar. Entró a main con el [PR #84](https://github.com/ricco-drs/sistema-reclamos/pull/84) ([4c7c4fb](https://github.com/ricco-drs/sistema-reclamos/commit/4c7c4fb)).
+
 La predicción de los 500 faltantes se confirmó; la estimación de 200 ms fue demasiado alta. Con la mejora se recuperaron las 1 500 filas, subió el p95 entre 10 y 14 ms y el throughput se mantuvo cerca de 9,6 solicitudes por segundo. Conservamos la paginación porque E2 alcanzó el umbral y corrigió la pérdida de resultados. El throughput corresponde a esa carga y esa pausa, y no estima la capacidad máxima de producción.
 
-Evidencia. [Hipótesis registrada antes de medir](mediciones/hipotesis.md)
+Evidencia. [Hipótesis registrada antes de medir](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/mediciones/hipotesis.md)
 
-Evidencia. [Comandos, datos y discusión de la medición](mediciones/informe.md)
+Evidencia. [Comandos, datos y discusión de la medición](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/mediciones/informe.md)
 
 ## 13. Deuda técnica y refactorización
 
-### 13.1 Cómo se priorizó
+### 13.1 Backlog de deuda
 
 El Lab13 combinó ESLint, acoplamiento y un inventario de puntos calientes. El equipo estimó interés en horas extra por mes, costo en horas de trabajo y riesgo. Ordenó por mayor interés y, en empate, menor costo. Las cifras representan estimaciones del equipo [6].
 
-Tabla 13.1. Backlog priorizado
+Tabla 13.1. Backlog de deuda técnica
 
-| Ítem | Evidencia | Interés / costo | Riesgo |
-| --- | --- | --- | --- |
-| A · Subpaquetes npm | Dependency Cruiser dejaba pasar firebase-admin/app en dominio. | 0,5 h/mes · 1 h | Bajo · atendido en #102 |
-| E · Cliente generado | El registro del portal seguía con fetch propio. | 0,5 h/mes · 2 h | Bajo |
-| F · Lint incompleto | El lint deja TypeScript fuera y no corre en CI. | 0,5 h/mes · 3 h | Bajo |
-| C · Reglas fuera del panel | El análisis de arquitectura cubre el backend. | 0,5 h/mes · 4 h | Bajo |
-| D · Ciclo del panel | Ciclo entre carpetas de la interfaz. | 0,25 h/mes · 1 h | Bajo |
-| B · JSON del portal | El backend lee un JSON de datos del front. | 0,25 h/mes · 2 h | Bajo |
-| G · Dependencias de hooks | Cinco avisos de exhaustividad en App.jsx. | 0,25 h/mes · 2 h | Bajo |
+| Ítem | Métrica que lo sustenta | Interés | Costo | Riesgo | Prioridad |
+| --- | --- | --- | --- | --- | --- |
+| A · La regla no detecta subpaquetes de npm | Dependency Cruiser: import de firebase-admin/app en el dominio con 0 violaciones; el de express da 1 (.dependency-cruiser.cjs:93). | 0,5 h/mes | 1 h | Bajo | 1 · atendido en el PR #102 |
+| E · El registro no usa el cliente generado | useReclamos.ts:867 llama con fetch propio; cuarto punto caliente (4 cambios). | 0,5 h/mes | 2 h | Bajo | 2 |
+| F · El lint no cubre TypeScript ni corre en la CI | ESLint solo revisa .js y .jsx: 15 archivos TypeScript fuera; 3 errores actuales en el panel. | 0,5 h/mes | 3 h | Bajo | 3 |
+| C · Las reglas solo revisan el backend | arch:check solo recorre backend/; los puntos calientes 1, 2 y 4 están en el front. | 0,5 h/mes | 4 h | Bajo | 4 |
+| D · Ciclo entre carpetas del panel | Acoplamiento: ciclo entre src/ y sus carpetas por dos JSON; 4 imports afectados. | 0,25 h/mes | 1 h | Bajo | 5 |
+| B · El backend importa un JSON del front | server.js:24 importa ../src/data/cursos_secciones.json; octavo punto caliente. | 0,25 h/mes | 2 h | Bajo | 6 |
+| G · Hooks con dependencias incompletas | ESLint: 5 avisos de react-hooks/exhaustive-deps en App.jsx, primer punto caliente. | 0,25 h/mes | 2 h | Bajo | 7 |
 
-### 13.2 Refactorización del ítem A
+Evidencia. [Backlog y métricas de deuda](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/deuda.md)
+
+### 13.2 Pruebas de caracterización
+
+El ítem elegido fue A, el de mayor interés y menor costo. Antes de cambiar la configuración, cuatro pruebas base ([0e1fb8b](https://github.com/ricco-drs/sistema-reclamos/commit/0e1fb8b), #98) y siete casos borde ([ad8a81b](https://github.com/ricco-drs/sistema-reclamos/commit/ad8a81b), #99) fijaron lo que hacía Dependency Cruiser, cada una en su propio commit. Arman un proyecto temporal con la configuración real y ejecutan la herramienta sobre él.
+
+**sistema-reclamos/backend/caracterizacion/arquitectura-base.test.js · fragmento**
+
+```
+// Pruebas de caracterización de las reglas de dependencias (Lab14, #98). Fijan lo que hace hoy
+// Dependency Cruiser con .dependency-cruiser.cjs, antes de corregir el ítem A de docs/deuda.md.
+//
+// Cada caso arma un proyecto temporal con un módulo y paquetes de npm de mentira, copia la
+// configuración real y ejecuta la herramienta sobre él. No usa el código del backend ni levanta la API.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+[…]
+const MODULO = 'backend/modulos/muestra';
+
+// El módulo declara express en su package.json; cors está instalado pero no declarado.
+function revisar(t, archivos) {
+  […]  // crea el proyecto temporal y ejecuta depcruise con la configuración del repositorio
+  return {
+    // El mismo formato que usa `npm run arch:check`: sale con error si alguna regla se incumple.
+    codigoDeSalida: ejecutar('err').status,
+    violaciones: summary.violations
+      .map((v) => ({ regla: v.rule.name, desde: v.from, hacia: v.to }))
+      .sort((a, b) => a.regla.localeCompare(b.regla)),
+    importsDe: (archivo) => modules.find((m) => m.source === archivo)?.dependencies.map((d) => d.module),
+  };
+}
+
+test('permite que el dominio importe otro archivo del mismo dominio', (t) => {
+  const resultado = revisar(t, {
+    [`${MODULO}/dominio/regla.js`]: "import { limite } from './limite.js';\nexport default limite;\n",
+    [`${MODULO}/dominio/limite.js`]: 'export const limite = 3;\n',
+  });
+
+  assert.deepEqual(resultado.importsDe(`${MODULO}/dominio/regla.js`), ['./limite.js']);
+  assert.deepEqual(resultado.violaciones, []);
+  assert.equal(resultado.codigoDeSalida, 0);
+});
+
+test('rechaza un paquete raíz de npm dentro del dominio', (t) => {
+  const resultado = revisar(t, {
+    [`${MODULO}/dominio/regla.js`]: "import express from 'express';\nexport default express;\n",
+  });
+
+  assert.deepEqual(resultado.violaciones, [{
+    regla: 'dominio-sin-paquetes',
+    desde: `${MODULO}/dominio/regla.js`,
+    hacia: 'node_modules/express/index.js',
+  }]);
+  assert.notEqual(resultado.codigoDeSalida, 0);
+});
+// […] Además: 'permite que la presentación importe un paquete que su módulo declara' y
+//     'rechaza un paquete raíz que el módulo no declara'. Los siete casos borde están en
+//     backend/caracterizacion/arquitectura-bordes.test.js (#99).
+```
+
+### 13.3 La refactorización
 
 Antes de cambiar la configuración se fijó el comportamiento con cuatro pruebas base y siete casos borde. Después se habilitó la resolución de exports para que el analizador verificara subpaquetes npm. Durante la revisión se detectó que al respetar exports algunas rutas privadas quedaban sin resolver. En un segundo commit se añadió sin-resolver y dos pruebas de regresión, sin cambiar las expectativas de la caracterización [7].
 
-Tabla 13.2. Secuencia verificable del Lab14
+Tabla 13.2. Evidencia de la refactorización
+
+| | |
+| --- | --- |
+| Commit de las pruebas | [0e1fb8b](https://github.com/ricco-drs/sistema-reclamos/commit/0e1fb8b) (pruebas base) y [ad8a81b](https://github.com/ricco-drs/sistema-reclamos/commit/ad8a81b) (casos borde), anteriores al cambio. |
+| Commit antes | [ad8a81b](https://github.com/ricco-drs/sistema-reclamos/commit/ad8a81b): caracterización en verde con 113 pruebas y la configuración sin cambios. |
+| Commit después | [8d96324](https://github.com/ricco-drs/sistema-reclamos/commit/8d96324) (Dependency Cruiser lee exports) y [305ad7e](https://github.com/ricco-drs/sistema-reclamos/commit/305ad7e) (regla sin-resolver y dos pruebas de regresión): 115 pruebas y arch:check en verde. |
+| Pull request | [PR #102](https://github.com/ricco-drs/sistema-reclamos/pull/102), integrado con squash en [ea7f374](https://github.com/ricco-drs/sistema-reclamos/commit/ea7f374). |
+| Build | En verde: [corrida 48446642314 de GitHub Actions](https://github.com/ricco-drs/sistema-reclamos/actions/runs/48446642314). |
+
+Tabla 13.3. Secuencia de commits del Lab14
 
 | Momento | Commits del PR #102 | Evidencia |
 | --- | --- | --- |
@@ -1043,11 +1583,20 @@ Tabla 13.2. Secuencia verificable del Lab14
 
 Los cambios ajustan el build; el comportamiento de las rutas de producción se conserva. El reporte JSON mostró violaciones con salida 0. Para verificar que realmente se bloqueaba el build se usó la salida normal de arch:check. La entrada del Lab14 en la bitácora registra la herramienta, lo aceptado y las correcciones.
 
-Evidencia. [Backlog y métricas de deuda](deuda.md)
-
 Evidencia. [PR de caracterización, corrección e integración](https://github.com/ricco-drs/sistema-reclamos/pull/102)
 
-Evidencia. [CI del commit integrado](https://github.com/ricco-drs/sistema-reclamos/actions/runs/48446642314)
+Evidencia. [CI del commit integrado](https://github.com/ricco-drs/sistema-reclamos/actions/runs/48910724304)
+
+### 13.4 Lo que se aceptó y lo que se rechazó de la IA
+
+Según la bitácora del Lab14, la IA se usó en las cuatro tareas del ítem A. Lo que se aceptó y lo que se rechazó en cada una:
+
+| Tarea | Herramienta | Qué se aceptó | Qué se rechazó o corrigió y por qué |
+| --- | --- | --- | --- |
+| Pruebas de caracterización (#98) | Claude Code | Las cuatro pruebas, con dos imports permitidos y dos rechazos vigentes, comprobadas en la CI. | Fijar el hueco de firebase-admin/app como expectativa: su resultado tenía que cambiar al corregirlo, así que se reprodujo aparte. |
+| Casos borde (#99) | Claude Code | Siete pruebas, con los valores esperados tomados de ejecutar cada caso con la configuración anterior y no de la IA. | Los casos que repetían otros, un tipo en JSDoc que no pasa por estas reglas y los que cambiaban con la corrección o la habrían condicionado. |
+| Corrección (#97) | Codex | La configuración enhancedResolveOptions para que Dependency Cruiser lea exports: firebase-admin/app en el dominio pasa a fallar. | Usar el código de salida del reporte JSON como prueba del fallo, porque salía 0 aunque listaba violaciones; se repitió con arch:check, que salió con 2. |
+| Bitácora y revisión del PR (#101) | Claude Code | La comprobación del PR en 305ad7e: 115 pruebas y arch:check en verde. | Las 102 pruebas medidas antes de juntar #98 y #99; se usaron las cifras del PR (113 y 115). |
 
 ## Conclusiones
 
@@ -1057,25 +1606,27 @@ La medición cambió la decisión sobre la bandeja. El dato que importaba era re
 
 Si empezáramos otra vez, prepararíamos antes los datos de prueba y el registro de evidencias de E1, E3, E4 y E6. También separaríamos desde el inicio las pruebas de caracterización de las de regresión. Así se habría detectado antes el efecto de respetar exports sobre las rutas internas.
 
+La decisión que cambiaríamos hoy es dejar el bus de eventos solo en memoria. Aislar los avisos mejoró el registro, pero si la API se reinicia entre el guardado y el envío, el correo y el expediente de M2 se pierden. Con lo que sabemos ahora, guardaríamos el evento junto al reclamo, en la misma transacción, y lo publicaríamos desde ahí.
+
 ## Bibliografía
 
 [[1] E. Navarrete, «Enunciado del proyecto integrador y rúbricas de SW708», Universidad Nacional de Ingeniería, semestre 2026-2.](https://univirtual.uni.pe/mod/resource/view.php?id=531226)
 
-[[2] Equipo TEFIIS, «Particiones del backend», documentación de Lab09, 2026.](particiones.md)
+[[2] Equipo TEFIIS, «Particiones del backend», documentación de Lab09, 2026.](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/particiones.md)
 
-[[3] Equipo TEFIIS, «Acta de ambigüedades del contrato», Lab10, 2026.](api/acta-ambiguedades.md)
+[[3] Equipo TEFIIS, «Acta de ambigüedades del contrato», Lab10, 2026.](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/api/acta-ambiguedades.md)
 
-[[4] Equipo TEFIIS, «Despliegue y experimento de resiliencia», Lab11, 2026.](resiliencia.md)
+[[4] Equipo TEFIIS, «Despliegue y experimento de resiliencia», Lab11, 2026.](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/resiliencia.md)
 
-[[5] Equipo TEFIIS, «Informe de medición E2», Lab12, 2026.](mediciones/informe.md)
+[[5] Equipo TEFIIS, «Informe de medición E2», Lab12, 2026.](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/mediciones/informe.md)
 
-[[6] Equipo TEFIIS, «Backlog de deuda técnica», Lab13, 2026.](deuda.md)
+[[6] Equipo TEFIIS, «Backlog de deuda técnica», Lab13, 2026.](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/deuda.md)
 
 [[7] Equipo TEFIIS, «Lab14 — corregir la detección de subpaquetes npm», PR #102, 2026.](https://github.com/ricco-drs/sistema-reclamos/pull/102)
 
 [[8] E. Navarrete, «Entrega final del proyecto (P4)», UniVirtual, semestre 2026-2.](https://univirtual.uni.pe/mod/assign/view.php?id=553804)
 
-## Anexo A. Rúbrica P4 y evidencia
+## Anexo A. Rúbrica de P4
 
 Se mantienen los pesos de la rúbrica de P4 [1]. La consigna vigente de UniVirtual [8] dispone que la evaluación cruzada ATAM no se considera en este ciclo; los 4 puntos de ese criterio corresponden a la exposición.
 
@@ -1091,20 +1642,124 @@ Tabla A.1. Ubicación de la evidencia por criterio
 | Exposición | 4 | Demostración y respuestas durante la sesión de P4. |
 | Total | 20 |  |
 
-## Anexo B. Archivos de evidencia
+## Anexo B. Acta de ambigüedades
 
-[Fuentes del modelo C4](c4/workspace.dsl)
+Acta completa de [docs/api/acta-ambiguedades.md](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/api/acta-ambiguedades.md) en el commit revisado. El equipo consumidor fue el Equipo N.º 4.
 
-[Acta del Equipo 4 sobre el contrato](api/acta-ambiguedades.md)
+Revisión del contrato de POST /api/reclamos por el equipo consumidor, y cómo se resolvió cada punto. El contrato resultante es la versión 2.0.0 de openapi.yaml.
 
-[Corridas de k6 y entorno del Lab12](mediciones/corridas/antes-resumen.md)
+| | |
+| --- | --- |
+| Qué se revisó | POST /api/reclamos: petición, respuestas, errores y el evento ReclamoRegistrado que dispara. |
+| Quién lo revisó | Benjamín, del Equipo 4, que actuó como equipo consumidor. |
+| Con quién se acordó | Ricco, por el equipo de TEFIIS. Christopher registró la revisión y resolvió los huecos. |
+| Fecha | 20 y 21 de noviembre de 2026. |
+| Seguimiento | Issue #31 (contrato y acta), #61 (implementación) y #40 (cuerpo inválido, ya implementado). |
 
-[Corridas después de paginar](mediciones/corridas/despues-resumen.md)
+**1. Lo que cambió del primer contrato a la versión acordada**
 
-[Análisis estático y puntos calientes](deuda/analisis/README.md)
+El primer contrato (#35) describía el endpoint tal como se comportaba. La versión acordada con el consumidor cambia esto, y Benjamín confirmó que coincide con lo que acordaron:
 
-[Reglas de negocio y ubicación en el código](reglas-de-negocio.md)
+| # | Antes | Versión acordada | Dónde se implementa |
+| --- | --- | --- | --- |
+| 1 | Los errores traían solo error, un mensaje que puede cambiar. | Cada error trae además un codigo estable, de una lista cerrada, que es lo que compara el cliente. | #61 |
+| 2 | Crear respondía 200 { success, id }, sin Location. | Crear responde 201 con Location. El 200 queda solo para el reenvío. | #61 |
+| 3 | Los cursos fuera del catálogo o que pasaban de 30 se descartaban sin avisar. | Se informan en cursos_descartados, con lista, codigo, seccion y motivo. | #61 |
+| 4 | El servidor no validaba el código UNI ni de quién eran los documentos. | 400 CODIGO_UNI_INVALIDO y 403 DOCUMENTO_AJENO, además del 403 PRUEBA_AJENA que ya existía. | #61 |
+| 5 | Un JSON inválido respondía 500. | 400 CUERPO_INVALIDO. | #40 |
+| 6 | La ventana o el ciclo cerrado respondían 503, que invita a reintentar. | 409 VENTANA_CERRADA y CICLO_CERRADO, sin reintento. El 503 queda para SISTEMA_EN_PAUSA y SIN_NUMERO_DISPONIBLE, y Retry-After solo acompaña al segundo. | #61 |
 
-[Revisión docente de la Entrega 1](revision/entrega-1-observaciones.md)
+**2. Lo que levantó el consumidor sobre la versión acordada**
 
-[Bitácora completa](bitacora-ia.md)
+Benjamín encontró cinco huecos posibles. Cada uno quedó resuelto así:
+
+| # | Lo que levantó | Cómo se resolvió | Por qué |
+| --- | --- | --- | --- |
+| H1 | En un reenvío (200), los cursos del segundo envío se descartan sin avisar y la respuesta no trae cursos_descartados, cuando la idea es no quitar nada en silencio. | Se aclara en el contrato. Un reenvío devuelve el reclamo que ya existía y no guarda nada del segundo envío, ni cursos ni pruebas. Como no se evaluó nada, no corresponde cursos_descartados. | El reenvío existe para que un doble clic o un fallo de red no creen dos reclamos; no es una forma de editar el que ya se envió. |
+| H2 | El reenvío se reconoce solo por la descripción, no por el pedido completo. | Se mantiene y se explica en el contrato. | Un estudiante puede mandar dos reclamos distintos seguidos, y esos sí tienen que crearse. Comparar el pedido completo haría que un reintento con un curso cambiado creara otro reclamo. La protección tampoco está garantizada si los dos envíos llegan al mismo tiempo: es un riesgo conocido del escenario E1. |
+| H3 | No se define el orden entre la autenticación (401) y las comprobaciones de pausa, ciclo y ventana. | Se define en el contrato, como funciona el servidor: cuerpo inválido (400), sesión (401), pausa (503), ciclo y ventana (409), datos (400) y adjuntos (400 y 403). | El cuerpo se rechaza antes que la sesión porque Express lee el cuerpo antes de llegar a la ruta. Después, cada comprobación evita trabajo de las siguientes. |
+| H4 | descripcion no tiene largo máximo, solo el límite de 1 MB del cuerpo. | Se acepta: maxLength de 5 000 caracteres y un error nuevo, 400 DESCRIPCION_DEMASIADO_LARGA. | 1 MB de texto no es un reclamo, y la descripción va en el correo y en la bandeja del Tercio. |
+| H5 | El 200 no lleva Location. | Se acepta: el 200 del reenvío también lleva Location. | El cliente consulta el reclamo igual, sea nuevo o el que ya existía. |
+
+**3. Aclaraciones a nuestro resumen**
+
+Al resumirle la versión acordada, el equipo escribió dos cosas mal, y Benjamín las corrigió:
+
+• VENTANA_CERRADA y CICLO_CERRADO son 409, y el contrato dice que **no** sirve reintentar. Retry-After solo acompaña a SIN_NUMERO_DISPONIBLE (503), y SISTEMA_EN_PAUSA sigue siendo 503.
+
+• El 200 no desapareció: ahora significa reenvío dentro de los 10 minutos.
+
+**4. Lo que el consumidor confirmó sin cambios**
+
+• El evento ReclamoRegistrado se publica solo con 201; un reenvío no lo publica.
+
+• Se admite una prueba como máximo (DEMASIADAS_PRUEBAS) y 30 cursos por lista (EXCEDE_LIMITE en cursos_descartados).
+
+• El nombre del curso lo toma el servidor del catálogo, y el correo, del token.
+
+• Las reglas de versionado distinguen cambios mayores, menores y de parche. Por eso la versión acordada es la 2.0.0: crear pasa de 200 a 201, y la ventana y el ciclo cerrados pasan de 503 a 409.
+
+**5. Lo que se agregó después de la revisión**
+
+El campo avisos (#58) llegó después de la revisión, para la transición entre el front anterior y el nuevo: con avisos: "api", la API publica el evento y lo confirma en la respuesta. Es opcional, el front anterior no lo manda, y se quita cuando ya no quede ese front. Por las reglas de versionado es un cambio menor, y no cambia nada de lo acordado.
+
+**6. Lo que salió al implementarlo (#61)**
+
+| Qué | Cómo quedó |
+| --- | --- |
+| Una prueba podía colarse por `documentos`. Si el cliente ponía evidencias dentro de documentos, se guardaba sin revisar y podía apuntar al archivo de otro estudiante. No estaba en el contrato. | Se ignora: las pruebas solo valen por el campo evidencias, que se revalida. El contrato lo dice en documentos. |
+| `Retry-After` no tenía valor acordado. | Hoy siempre es 5 segundos, y el contrato lo dice. |
+| Los mensajes de tres errores se escribieron distinto en el código que en el contrato (CODIGO_UNI_INVALIDO, DOCUMENTO_AJENO y DESCRIPCION_DEMASIADO_LARGA). | El contrato usa los del código. Lo estable es el codigo, y el mensaje puede cambiar. |
+| El código UNI se valida solo si viene, y se aceptan espacios en los bordes y la letra en minúscula: se guarda normalizado. El contrato pedía la letra en mayúscula. | El contrato se ajusta a lo implementado, en vez de volver estricto el servidor: el front ya lo manda en mayúsculas, y aceptarlo normalizado no perjudica a ningún cliente. Un consumidor que mande 20240001a recibe 201, no 400. |
+| `lista` en `cursos_descartados`: la primera implementación devolvía cursos_retirar y cursos_matricular. | Se mantiene lo acordado con el consumidor, retirar y matricular, y se ajusta el código. Cambiar el valor ahora obligaría a avisarle al consumidor un cambio de contrato. |
+
+**7. Interfaces generadas desde el contrato (paso 4)**
+
+Se generaron con openapi-generator las interfaces TypeScript de la API, a partir de openapi.yaml.
+
+| | |
+| --- | --- |
+| Herramienta | openapi-generator 7.14.0 (envoltorio de npm 2.21.0), generador typescript-fetch, con una interfaz por grupo de operaciones. |
+| Qué se generó | sistema-reclamos/src/api/generado/: 6 interfaces …ApiInterface con su clase …Api y 42 modelos, que cubren las 19 operaciones del contrato. |
+| Cómo | npm run api:generar. npm run api:verificar regenera en una carpeta temporal y falla si lo que está en el repositorio no corresponde al contrato (probado: con un cambio en un valor del contrato falla y nombra el archivo, y sin él pasa). |
+| Prueba | pruebas/probar-cliente-generado.ts usa el cliente contra la API de Docker Compose: 9 de 9 casos (201, reenvío 200, y los códigos 400, 401 y 403 del contrato). tsc --noEmit compila el cliente, incluso con --strict. |
+| Detalle y uso | sistema-reclamos/src/api/README.md |
+
+**Por qué cliente y no servidor.** Quienes consumen la API, el front y el equipo consumidor, necesitan los tipos; el servidor ya existe, es Express escrito a mano y está partido en módulos. Un generador de servidor (nodejs-express-server) crearía su propia estructura de rutas, que duplicaría los módulos y chocaría con la partición B. Del lado del servidor, el contrato se hace cumplir al revés: validar-openapi.cjs lo compara con el código.
+
+**Lo que encontró el generador** (el detalle está en el README de src/api/):
+
+| # | Hallazgo | Qué se hizo |
+| --- | --- | --- |
+| G1 | POST /api/reclamos tiene dos respuestas exitosas con cuerpos distintos (201 y 200). El generador escribe un solo tipo de retorno, el de la última, que es el del reenvío, y con él un 201 pierde estado y cursosDescartados. | Se escribió src/api/reclamos.ts, que separa los dos casos por el código HTTP. El contrato no cambia: las dos respuestas son las acordadas con el consumidor. |
+| G2 | Los errores no se modelan como retorno: el cliente lanza un ResponseError genérico. | reclamos.ts lo convierte en ErrorDeApi, con el codigo estable de ErrorDeReclamo. |
+| G3 | Las respuestas de los cinco interruptores no tienen nombre en el contrato, y salieron como InlineObject e InlineObject1. | Se les dio nombre en el contrato 2.0.1 (#81): InterruptorActivoGuardado para los que usan activo y InterruptorEnabledGuardado para los que usan enabled. No cambia lo que viaja. |
+| G4 | El esquema Error se renombró a ModelError, porque Error es un tipo de JavaScript, y las propiedades pasan a camelCase (creado_en llega como creadoEn, de tipo Date). | Se acepta y se documenta. |
+
+**Qué no se hizo.** El generador necesita Java y red la primera vez, así que api:verificar no se agregó al CI para no volverlo rojo por una dependencia externa. Si se quiere, es el comando a agregar. Y el front todavía no usa las interfaces: useReclamos.ts sigue con sus propias llamadas.
+
+**Estado**
+
+• **Contrato:** actualizado en openapi.yaml 2.0.0. Ya no queda ningún ejemplo con x-pendiente: el #40 implementó CUERPO_INVALIDO y el #62, los tres mensajes que faltaban.
+
+• **Implementación:** el #62 (feat/61-contrato-reclamos) implementó el #61: estado y creado_en en el 201, creado_en en el 200 y el codigo del 401, además de los códigos, el 409 y el 503 acordados. El validador comprueba contra el código los 38 mensajes de error del contrato.
+
+## Anexo C. Salidas largas
+
+Las salidas completas no caben en el cuerpo del informe. Están versionadas en el repositorio, en el commit revisado:
+
+[Fuentes del modelo C4](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/c4/workspace.dsl)
+
+[Acta del Equipo 4 sobre el contrato](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/api/acta-ambiguedades.md)
+
+[Corridas de k6 y entorno del Lab12](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/mediciones/corridas/antes-resumen.md)
+
+[Corridas después de paginar](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/mediciones/corridas/despues-resumen.md)
+
+[Análisis estático y puntos calientes](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/deuda/analisis/README.md)
+
+[Reglas de negocio y ubicación en el código](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/reglas-de-negocio.md)
+
+[Revisión docente de la Entrega 1](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/revision/entrega-1-observaciones.md)
+
+[Bitácora completa](https://github.com/ricco-drs/sistema-reclamos/blob/b4774f89bab9eea10d89c5f1f122bf7ab93f7713/docs/bitacora-ia.md)

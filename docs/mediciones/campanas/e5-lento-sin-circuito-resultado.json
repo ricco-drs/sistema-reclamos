@@ -1,0 +1,17 @@
+{
+  "etiqueta": "lento-sin-circuito",
+  "brevoModo": "lento",
+  "timeoutMs": "500",
+  "circuito": "false",
+  "envios": 100,
+  "respuestas200": 100,
+  "estados": {
+    "200": 100
+  },
+  "intentosBrevo": 100,
+  "intentosResend": 100,
+  "intentosMailjet": 0,
+  "resendAceptados": 100,
+  "demoraMediaMs": 559,
+  "demoraMaximaMs": 697
+}

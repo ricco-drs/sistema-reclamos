@@ -1,0 +1,17 @@
+{
+  "etiqueta": "429-con-circuito",
+  "brevoModo": "429",
+  "timeoutMs": "3000",
+  "circuito": "true",
+  "envios": 100,
+  "respuestas200": 100,
+  "estados": {
+    "200": 100
+  },
+  "intentosBrevo": 0,
+  "intentosResend": 100,
+  "intentosMailjet": 0,
+  "resendAceptados": 100,
+  "demoraMediaMs": 27,
+  "demoraMaximaMs": 120
+}

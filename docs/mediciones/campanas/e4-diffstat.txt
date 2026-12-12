@@ -1,0 +1,3 @@
+ .../modulos/reclamos/dominio/cursosResueltos.js      |  4 ++--
+ .../modulos/reclamos/tests/cursosResueltos.test.js   | 20 ++++++++++----------
+ 2 files changed, 12 insertions(+), 12 deletions(-)
